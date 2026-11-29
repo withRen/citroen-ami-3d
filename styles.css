@@ -1,0 +1,1982 @@
+:root {
+  /* Palette Officielle Citroën Moderne (Identité 2023–2026) */
+  --citroen-red: #e1261c;
+  --citroen-red-hover: #c41e15;
+  --citroen-red-soft: rgba(225, 38, 28, 0.10);
+  --monte-carlo: #1f3a52;
+
+  /* Thème Clair Éditorial (Plein Jour) */
+  --bg-page: #f4f5f7;
+  --bg-header: rgba(255, 255, 255, 0.97);
+  --bg-surface: rgba(255, 255, 255, 0.96);
+  --bg-surface-solid: #ffffff;
+  --surface-subtle: #f3f4f6;
+  --surface-hover: #eceef2;
+  --surface-active: #f8f9fb;
+  --border: #dfe3e8;
+  --border-strong: #c6cdd6;
+  --text-main: #111317;
+  --text-secondary: #3f4652;
+  --text-muted: #68707e;
+  --shadow-panel: 0 12px 32px rgba(17, 19, 23, 0.10), 0 1px 3px rgba(17, 19, 23, 0.06);
+
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --header-h: 60px;
+}
+
+html[data-theme="golden"],
+html[data-theme="night"] {
+  /* Thème Carbone Architectural (Golden Hour & Nuit) */
+  --bg-page: #0c0e12;
+  --bg-header: rgba(16, 18, 22, 0.96);
+  --bg-surface: rgba(17, 19, 24, 0.94);
+  --bg-surface-solid: #12151b;
+  --surface-subtle: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-active: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text-main: #f7f8fa;
+  --text-secondary: #c8cdd6;
+  --text-muted: #8b93a1;
+  --shadow-panel: 0 18px 42px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+body.free-mode-active,
+body.cockpit-mode-active {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.driving-mode-active,
+body.intro-cinematic-active,
+body:has(#preloader:not(.loaded)) {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   PRELOADER CONSTRUCTEUR CITROËN — TRACÉ LASER SYMÉTRIQUE DES DEUX CHEVRONS
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: #08090c;
+  color: #f7f8fa;
+  overflow: hidden;
+  transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s;
+}
+
+.preloader-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.85rem;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.citroen-crest-wrap {
+  position: relative;
+  width: 148px;
+  height: 182px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+}
+
+.citroen-crest-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trace-stroke-oval {
+  stroke: rgba(255, 255, 255, 0.82);
+  stroke-width: 1.75;
+  stroke-linecap: butt;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.trace-stroke-chev {
+  stroke: #ffffff;
+  stroke-width: 1.85;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 6;
+  stroke-linecap: butt;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.trace-spark {
+  stroke: var(--citroen-red);
+  stroke-width: 2.8;
+  stroke-linejoin: miter;
+  stroke-linecap: round;
+  stroke-dasharray: 9 120;
+  stroke-dashoffset: 109;
+  filter: drop-shadow(0 0 6px rgba(225, 38, 28, 0.95));
+  opacity: 0;
+}
+
+.preloader-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.preloader-wordmark {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.48em;
+  padding-left: 0.48em;
+  color: #ffffff;
+  opacity: 0.2;
+  transition: letter-spacing 0.25s ease;
+}
+
+.preloader-sub-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.preloader-status {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--citroen-red);
+}
+
+.preloader-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.preloader-pct {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.preloader.ignited .citroen-crest-wrap {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.22));
+}
+
+.preloader.ignited .preloader-meta {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader.loaded .preloader-stage {
+  transform: scale(1.09);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   SCÈNE 3D WEBGL FIXE
+   ========================================================================== */
+.canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#webgl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+/* ==========================================================================
+   BARRE DE NAVIGATION CONSTRUCTEUR CITROËN (PLEINE LARGEUR)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 2.25rem;
+  background: var(--bg-header);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.driving-mode-active .site-header,
+body.cockpit-mode-active .site-header,
+body.intro-cinematic-active .site-header {
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.brand-oval-logo {
+  width: 23px;
+  height: 29px;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--text-main);
+}
+
+.brand-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+}
+
+.brand-model {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--citroen-red);
+}
+
+/* Onglets de navigation éditoriaux */
+.chapter-nav {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0.25rem;
+}
+
+.nav-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-pill::after {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--citroen-red);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-pill:hover {
+  color: var(--text-main);
+}
+
+.nav-pill.active {
+  color: var(--text-main);
+}
+
+.nav-pill.active::after {
+  transform: scaleX(1);
+}
+
+/* Actions d'en-tête */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.header-link-btn {
+  position: relative;
+  height: 36px;
+  padding: 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.header-link-btn:hover {
+  color: var(--citroen-red);
+}
+
+.header-util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.header-util-btn svg {
+  color: var(--citroen-red);
+  flex-shrink: 0;
+}
+
+.header-util-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-main);
+}
+
+.citroen-cta-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 1.15rem;
+  border-radius: 2px;
+  background: var(--citroen-red);
+  border: 1px solid var(--citroen-red);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.citroen-cta-header:hover {
+  background: var(--citroen-red-hover);
+  border-color: var(--citroen-red-hover);
+}
+
+body.free-mode-active .citroen-cta-header {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface-solid);
+}
+
+/* ==========================================================================
+   BARRE DE COMMANDES VÉHICULE (RECTANGULAIRE ARCHITECTURALE)
+   ========================================================================== */
+.quick-rig-dock {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 2.25rem;
+  z-index: 38;
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+body.driving-mode-active .quick-rig-dock,
+body.intro-cinematic-active .quick-rig-dock {
+  opacity: 0;
+  transform: translateY(28px);
+  pointer-events: none;
+}
+
+body.driving-mode-active .free-view-hud,
+body.driving-mode-active .cockpit-hud,
+body.cockpit-mode-active .free-view-hud {
+  display: none !important;
+}
+
+body.free-mode-active .quick-rig-dock,
+body.cockpit-mode-active .quick-rig-dock {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.rig-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  height: 42px;
+  padding: 0 0.92rem;
+  border-right: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.rig-btn:last-child {
+  border-right: none;
+}
+
+.rig-btn svg {
+  flex-shrink: 0;
+  opacity: 0.82;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.rig-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.rig-btn:hover svg {
+  opacity: 1;
+}
+
+.rig-btn.active {
+  background: var(--surface-active);
+  color: var(--text-main);
+  box-shadow: inset 0 -2px 0 var(--citroen-red);
+}
+
+.rig-btn.active svg {
+  color: var(--citroen-red);
+  opacity: 1;
+}
+
+.rig-btn-drive svg {
+  color: var(--citroen-red);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PRÉSENTATION ÉDITORIALE CITROËN (SCROLLYTELLING)
+   ========================================================================== */
+.scroll-story {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+body.free-mode-active .scroll-story,
+body.driving-mode-active .scroll-story,
+body.cockpit-mode-active .scroll-story,
+body.intro-cinematic-active .scroll-story {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.story-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 2.5rem) 4.2vw 4.5rem;
+}
+
+.story-section.layout-left {
+  justify-content: flex-start;
+}
+
+.story-section.layout-right {
+  justify-content: flex-end;
+}
+
+.story-section.layout-configurator {
+  min-height: 106vh;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5.2rem;
+}
+
+.story-card {
+  pointer-events: auto;
+  width: min(456px, 92vw);
+  padding: 2.15rem 2.25rem;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--citroen-red);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+}
+
+.citroen-kicker {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--citroen-red);
+  margin-bottom: 0.65rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.hero-title span {
+  color: var(--citroen-red);
+}
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.7rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.05vw, 1.82rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+}
+
+.story-body {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.story-body:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Bandeau de caractéristiques clés (4 colonnes constructeur) */
+.citroen-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 1.35rem 0 1.45rem;
+  padding: 0.85rem 0;
+}
+
+.spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0 0.65rem;
+  border-right: 1px solid var(--border);
+}
+
+.spec-cell:first-child {
+  padding-left: 0;
+}
+
+.spec-cell:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.spec-num {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.spec-num small {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.spec-cap {
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+/* Tableau de données techniques épuré */
+.citroen-data-table {
+  border-top: 1px solid var(--border);
+  margin-top: 1.15rem;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.56rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.data-row span {
+  color: var(--text-muted);
+}
+
+.data-row strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  text-align: right;
+}
+
+/* Liste éditoriale Citroën (sans puces fantaisie) */
+.citroen-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.05rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+.citroen-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.86rem;
+  line-height: 1.54;
+  color: var(--text-secondary);
+}
+
+.citroen-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 8px;
+  height: 2px;
+  background: var(--citroen-red);
+}
+
+.citroen-list li strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Boutons d'action officiels Citroën */
+.hero-cta-row,
+.card-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.citroen-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1.35rem;
+  border-radius: 2px;
+  background: var(--citroen-red);
+  border: 1px solid var(--citroen-red);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.citroen-btn-primary:hover {
+  background: var(--citroen-red-hover);
+  border-color: var(--citroen-red-hover);
+}
+
+.citroen-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1.2rem;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.citroen-btn-outline:hover {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface-solid);
+}
+
+/* ==========================================================================
+   CONFIGURATEUR OFFICIEL CITROËN AMI (CHAPITRE 06)
+   ========================================================================== */
+.configurator-panel {
+  pointer-events: auto;
+  width: min(1060px, 94vw);
+  padding: 1.5rem 2rem;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--citroen-red);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+}
+
+.config-top-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(360px, 1.9fr) auto;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.config-identity {
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.config-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.config-tagline {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.config-swatches-wrap {
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.config-field-label,
+.config-price-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.config-swatches-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.45rem;
+}
+
+.swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 2px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.swatch-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.swatch-btn.active {
+  border-color: var(--text-main);
+  background: var(--surface-active);
+  box-shadow: inset 0 -2px 0 var(--citroen-red);
+}
+
+.swatch-duo {
+  width: 34px;
+  height: 20px;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  flex-shrink: 0;
+}
+
+.swatch-label {
+  font-family: var(--font-display);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.config-pricing {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.config-price {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-main);
+}
+
+.config-lease {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+}
+
+.config-controls-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.citroen-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.citroen-checkbox input {
+  accent-color: var(--citroen-red);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.config-Preset-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.mini-cam-btn {
+  position: relative;
+  width: 38px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.mini-cam-btn:last-child {
+  border-right: none;
+}
+
+.mini-cam-btn:hover {
+  background: var(--citroen-red);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   BARRES SEGMENTÉES COMMUNES (CAMÉRAS ROUTE, COCKPIT & 360° — ICÔNES)
+   ========================================================================== */
+.citroen-segmented-bar {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+}
+
+.drive-cam-btn,
+.preset-pill {
+  position: relative;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-right: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.drive-cam-btn:first-child,
+.preset-pill:first-child {
+  border-radius: 1px 0 0 1px;
+}
+
+.drive-cam-btn:last-child,
+.preset-pill:last-child {
+  border-right: none;
+  border-radius: 0 1px 1px 0;
+}
+
+.drive-cam-btn:hover,
+.preset-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.drive-cam-btn.active,
+.preset-pill.active {
+  background: var(--citroen-red);
+  color: #ffffff;
+}
+
+/* Infobulle constructeur discrète au survol des icônes de caméra */
+.cam-icon-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 7px);
+  transform: translateX(-50%) translateY(-2px);
+  padding: 0.26rem 0.58rem;
+  background: #111317;
+  color: #f7f8fa;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 50;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.cam-icon-btn.cam-tooltip-top[data-tooltip]::after {
+  top: auto;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%) translateY(2px);
+}
+
+.cam-icon-btn[data-tooltip]:hover::after,
+.cam-icon-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cockpit-exit-pill {
+  color: var(--text-main);
+  background: var(--surface-subtle);
+}
+
+.cockpit-exit-pill:hover {
+  background: var(--citroen-red);
+  color: #ffffff;
+}
+
+.drive-sub-caption {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 248, 250, 0.88);
+  background: rgba(14, 16, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  padding: 0.28rem 0.75rem;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.citroen-segmented-bar:has(.cam-icon-btn:hover) + .drive-sub-caption,
+.citroen-segmented-bar:has(.cam-icon-btn:focus-visible) + .drive-sub-caption {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   CINÉMATIQUE D'ENTRÉE STYLE NEED FOR SPEED: MOST WANTED (WIDESCREEN 2.39:1)
+   ========================================================================== */
+.mw-intro-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.mw-letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9.5vh;
+  background: #050608;
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mw-letterbox-top {
+  top: 0;
+  transform: translateY(-102%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mw-letterbox-bot {
+  bottom: 0;
+  transform: translateY(102%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2.5rem;
+}
+
+body.intro-cinematic-active .mw-letterbox-top,
+body.intro-cinematic-active .mw-letterbox-bot {
+  transform: translateY(0);
+}
+
+.mw-skip-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.25s, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+body.intro-cinematic-active .mw-skip-btn {
+  opacity: 1;
+}
+
+.mw-skip-btn:hover {
+  background: var(--citroen-red);
+  border-color: var(--citroen-red);
+  color: #ffffff;
+}
+
+.mw-intro-title {
+  position: absolute;
+  left: 4.2vw;
+  bottom: calc(9.5vh + 2.2rem);
+  display: flex;
+  align-items: stretch;
+  gap: 0.95rem;
+  opacity: 0;
+  transform: skewX(-10deg) translateX(-38px);
+  transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mw-intro-title.is-visible {
+  opacity: 1;
+  transform: skewX(-10deg) translateX(0);
+}
+
+.mw-title-slash {
+  width: 5px;
+  background: var(--citroen-red);
+  box-shadow: 0 0 18px rgba(225, 38, 28, 0.75);
+}
+
+.mw-title-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+}
+
+.mw-title-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #ffb870;
+}
+
+.mw-title-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.mw-title-specs {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   HUD JEU DE COURSE ÉPURÉ (INSPIRATION NEED FOR SPEED — VECTORIEL 60 FPS)
+   ========================================================================== */
+.driving-hud,
+.cockpit-hud,
+.free-view-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.driving-hud {
+  z-index: 32;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.cockpit-hud {
+  z-index: 31;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+/* Permet une transition d'entrée/sortie fluide au lieu d'une coupure sèche */
+.driving-hud.hidden,
+.cockpit-hud.hidden {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.free-view-hud {
+  z-index: 25;
+}
+
+/* Vignette subtile en bas d'écran pour détacher le HUD blanc sans boîtes grises */
+.nfs-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 34% at 92% 94%, rgba(6, 8, 13, 0.58) 0%, transparent 75%),
+    radial-gradient(ellipse 38% 26% at 8% 94%, rgba(6, 8, 13, 0.46) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Sélecteur de caméras flottant minimaliste avec curseur coulissant */
+.drive-top-bar,
+.cockpit-top-bar {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+}
+
+.driving-hud.hidden .drive-top-bar,
+.cockpit-hud.hidden .cockpit-top-bar {
+  transform: translateX(-50%) translateY(-22px);
+  opacity: 0;
+}
+
+.nfs-cam-dock {
+  position: relative;
+  padding: 3px;
+  background: rgba(10, 12, 17, 0.46);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nfs-cam-dock.is-cam-hidden {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.96);
+  pointer-events: none;
+}
+
+.seg-glider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 42px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--citroen-red);
+  box-shadow: 0 4px 16px rgba(225, 38, 28, 0.48);
+  transform: translateX(calc(var(--active-idx, 0) * 42px));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nfs-cam-dock .drive-cam-btn {
+  z-index: 1;
+  width: 42px;
+  height: 36px;
+  border: none;
+  border-radius: 2px;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.58);
+  transition: color 0.2s ease, transform 0.18s ease;
+}
+
+.nfs-cam-dock .drive-cam-btn:hover {
+  color: #ffffff;
+}
+
+.nfs-cam-dock .drive-cam-btn.active {
+  color: #ffffff;
+}
+
+.nfs-cam-dock .cockpit-exit-pill {
+  margin-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0 2px 2px 0;
+}
+
+.nfs-cam-dock .cockpit-exit-pill:hover {
+  background: rgba(225, 38, 28, 0.85) !important;
+}
+
+/* Bandeau cinématique temporaire de transition (s'efface en roulage libre) */
+.nfs-phase-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 0.45s ease;
+}
+
+.nfs-phase-callout::before,
+.nfs-phase-callout::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
+}
+
+.nfs-phase-callout::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.nfs-phase-callout.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nfs-cam-dock:has(.cam-icon-btn:hover) + .nfs-phase-callout {
+  opacity: 0 !important;
+}
+
+.camera-presets-bar {
+  position: absolute;
+  top: calc(var(--header-h) + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Bas-Gauche : Commandes épurées inclinées en perspective 3D */
+.nfs-left-dock {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: auto;
+  transform: perspective(780px) rotateY(9deg) translate3d(var(--hud-sway-x, 0px), var(--hud-sway-y, 0px), 0);
+  transform-origin: left bottom;
+  transition: opacity 0.45s ease 0.08s;
+  will-change: transform;
+}
+
+.driving-hud.hidden .nfs-left-dock {
+  opacity: 0;
+}
+
+.nfs-return-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  height: 36px;
+  padding: 0 0.88rem 0 0.52rem;
+  background: rgba(10, 12, 17, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 2px solid var(--citroen-red);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  transform: skewX(-8deg);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.nfs-return-btn > * {
+  transform: skewX(8deg);
+}
+
+.nfs-return-btn:hover {
+  background: var(--citroen-red);
+  border-color: var(--citroen-red);
+  color: #ffffff;
+}
+
+.nfs-key-tag {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.36rem;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nfs-return-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nfs-keycaps-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.nfs-keycap-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 12, 17, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  transform: skewX(-8deg);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+  user-select: none;
+}
+
+.nfs-keycap-btn svg,
+.nfs-keycap-btn span {
+  transform: skewX(8deg);
+}
+
+.nfs-keycap-btn:hover,
+.nfs-keycap-btn:active,
+.nfs-keycap-btn.is-pressed {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #ffffff;
+  color: #0d0f14;
+  transform: skewX(-8deg) scale(0.93);
+}
+
+/* Bas-Droite : Compteur Vectoriel Épuré sans cadre (Style Need for Speed) */
+.nfs-speedo-dock {
+  position: absolute;
+  right: 2.6rem;
+  bottom: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transform: perspective(780px) rotateY(-10deg) translate3d(var(--hud-sway-x, 0px), var(--hud-sway-y, 0px), 0);
+  transform-origin: right bottom;
+  transition: opacity 0.48s ease 0.05s;
+  will-change: transform;
+}
+
+.driving-hud.hidden .nfs-speedo-dock {
+  opacity: 0;
+}
+
+.nfs-dial-wrap {
+  position: relative;
+  width: 172px;
+  height: 156px;
+  display: grid;
+  place-items: center;
+}
+
+.nfs-dial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
+}
+
+.nfs-speed-arc {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
+.nfs-dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.nfs-speed-digits {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transform: skewX(-8deg);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.nfs-speed-ghost {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.nfs-speed-live {
+  color: #ffffff;
+}
+
+.nfs-speed-unit {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 0.28rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Bandeau bas de cadran : Rapport engagé + jauge autonomie minimaliste */
+.nfs-telemetry-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: -6px;
+}
+
+.nfs-gear-pill {
+  width: 26px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--citroen-red);
+  color: #ffffff;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  transform: skewX(-10deg);
+  box-shadow: 0 4px 14px rgba(225, 38, 28, 0.45);
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.nfs-gear-pill.is-neutral {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.nfs-gear-pill.shift-pulse {
+  animation: nfsGearPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nfsGearPop {
+  0% {
+    transform: skewX(-10deg) scale(1);
+  }
+  45% {
+    transform: skewX(-10deg) scale(1.26);
+    background: #ffffff;
+    color: var(--citroen-red);
+  }
+  100% {
+    transform: skewX(-10deg) scale(1);
+  }
+}
+
+.nfs-ev-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.nfs-ev-bars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.nfs-ev-bars i {
+  display: block;
+  width: 5px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  transform: skewX(-14deg);
+  border-radius: 1px;
+}
+
+.nfs-ev-bars i.lit {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.nfs-ev-range {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================================================
+   INSPECTEUR 360° & POINTS D'INTÉRÊT (HOTSPOTS)
+   ========================================================================== */
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspot-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 2px;
+  background: var(--citroen-red);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.22s ease, background-color 0.18s ease;
+}
+
+.hotspot-pin:hover {
+  background: #111317;
+  border-color: #ffffff;
+}
+
+.hotspot-pin[data-occluded="true"] {
+  opacity: 0.25;
+}
+
+.hotspot-card {
+  position: absolute;
+  left: 2.25rem;
+  bottom: 5.2rem;
+  width: min(370px, 90vw);
+  padding: 1.5rem 1.6rem;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--citroen-red);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+  pointer-events: auto;
+}
+
+.hotspot-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hotspot-close:hover {
+  background: var(--citroen-red);
+  border-color: var(--citroen-red);
+  color: #ffffff;
+}
+
+.hotspot-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+  padding-right: 1.8rem;
+  color: var(--text-main);
+}
+
+.hotspot-desc {
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+  margin-bottom: 1.05rem;
+}
+
+/* ==========================================================================
+   FICHE TECHNIQUE CONSTRUCTEUR (MODALE)
+   ========================================================================== */
+.specs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.specs-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.specs-sheet {
+  position: relative;
+  width: min(840px, 95vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 2.1rem 2.35rem;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--citroen-red);
+  border-radius: 2px;
+  box-shadow: var(--shadow-panel);
+}
+
+.specs-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.specs-sheet-head .hotspot-close {
+  position: static;
+}
+
+.specs-sheet-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.specs-group h3 {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--citroen-red);
+}
+
+.specs-group dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.56rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.specs-group dt {
+  color: var(--text-muted);
+}
+
+.specs-group dd {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  text-align: right;
+}
+
+.specs-credit {
+  margin-top: 1.5rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   ADAPTATION RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1140px) {
+  .chapter-nav {
+    display: none;
+  }
+
+  .config-top-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .config-identity,
+  .config-swatches-wrap {
+    padding-right: 0;
+    border-right: none;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .config-pricing {
+    text-align: left;
+  }
+}
+
+@media (max-width: 780px) {
+  .site-header {
+    padding: 0 1rem;
+  }
+
+  #btn-specs-modal {
+    display: none;
+  }
+
+  .story-section {
+    align-items: flex-end;
+    padding: calc(var(--header-h) + 1rem) 0.85rem 5.4rem;
+  }
+
+  .citroen-spec-strip {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.85rem;
+  }
+
+  .spec-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .spec-cell:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .config-swatches-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-rig-dock {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.85rem;
+    overflow-x: auto;
+  }
+
+  .nfs-left-dock {
+    left: 1rem;
+    bottom: 1rem;
+    transform: none;
+  }
+
+  .nfs-speedo-dock {
+    right: 1rem;
+    bottom: 0.85rem;
+    transform: scale(0.88);
+  }
+
+  .camera-presets-bar,
+  .citroen-segmented-bar {
+    max-width: 94vw;
+    overflow-x: auto;
+  }
+}

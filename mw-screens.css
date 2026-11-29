@@ -1,0 +1,268 @@
+/* ==========================================================================
+   ÉCRANS SECONDAIRES « JEU DE COURSE » — fiche véhicule plein écran et panneaux
+   Chargé après mw.css.
+   ========================================================================== */
+:root {
+  --mw-orange: #f39a12;
+  --mw-yellow: #ffcf3a;
+  --mw-ink: #0a0903;
+  --mw-bone: #ece6cc;
+  --mw-head: 'Saira Condensed', 'Arial Narrow', Impact, sans-serif;
+  --mw-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .88 0 0 0 0 .68 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Fiche véhicule : plein écran, la voiture reste visible à droite ---------- */
+.specs-modal { display: block; padding: 0; }
+
+.specs-backdrop {
+  backdrop-filter: none;
+  background:
+    var(--mw-grain),
+    linear-gradient(100deg, rgba(10, 9, 3, 0.97) 0%, rgba(18, 15, 4, 0.92) 48%, rgba(30, 22, 3, 0.55) 100%);
+}
+
+html .specs-sheet {
+  position: absolute;
+  inset: 0 0 62px 0; /* le contenu défile au-dessus de la barre d'invites */
+  width: auto;
+  max-height: none;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: 4vw;
+  padding: 0 4vw 12px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+.specs-sheet > * { pointer-events: auto; }
+
+/* Bandeau de titre biseauté */
+html .specs-sheet-head {
+  grid-column: 1 / -1;
+  display: block;
+  margin: 0 -4vw 3.5vh;
+  padding: 2.6vh 4vw 1.4vh;
+  border: none;
+  border-bottom: 5px solid var(--mw-orange);
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.86) 55%, transparent 100%);
+}
+
+html .specs-sheet-head .citroen-kicker {
+  display: inline-block;
+  margin: 0 0 2px;
+  padding: 1px 22px 1px 10px;
+  background: var(--mw-orange);
+  color: var(--mw-ink);
+  font: italic 800 1rem var(--mw-head);
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+html .specs-sheet-head h2 {
+  font: italic 900 clamp(2.4rem, 5.4vw, 5rem) / 0.92 var(--mw-head);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 4px 4px 0 #000, 7px 7px 0 rgba(243, 154, 18, 0.45);
+}
+
+html .specs-grid { grid-column: 1; grid-row: 2; display: block; }
+.specs-group + .specs-group { margin-top: 2.4vh; }
+
+html .specs-group h3,
+.mw-perf h3 {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 34px 3px 12px;
+  border: none;
+  background: var(--mw-bone);
+  color: var(--mw-ink);
+  font: italic 900 1.25rem var(--mw-head);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
+
+html .specs-group dl > div {
+  align-items: center;
+  padding: 0.5vh 14px;
+  margin-bottom: 2px;
+  border: none;
+  background: linear-gradient(90deg, rgba(236, 230, 204, 0.10), rgba(236, 230, 204, 0.03));
+  font: italic 700 1.12rem var(--mw-head);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+html .specs-group dl > div:nth-child(even) { background: rgba(0, 0, 0, 0.45); }
+html .specs-group dt { color: #b9b193; }
+html .specs-group dd { font: italic 900 1.25rem var(--mw-head); color: #fff; }
+
+/* Ligne survolée : barre orange de sélection */
+html .specs-group dl > div:hover { background: linear-gradient(90deg, var(--mw-yellow), var(--mw-orange)); }
+html .specs-group dl > div:hover dt,
+html .specs-group dl > div:hover dd { color: var(--mw-ink); }
+
+/* Jauges de performance */
+.mw-perf {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  padding: 16px 20px 12px;
+  border-left: 5px solid var(--mw-orange);
+  background: var(--mw-grain), rgba(0, 0, 0, 0.78);
+}
+
+.mw-stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  row-gap: 4px;
+  margin-top: 1.8vh;
+  font-family: var(--mw-head);
+  font-style: italic;
+  text-transform: uppercase;
+}
+.mw-stat-name { font-size: 1.15rem; font-weight: 800; color: var(--mw-bone); letter-spacing: 0.04em; }
+.mw-stat-value { font-size: 1.35rem; font-weight: 900; color: var(--mw-yellow); }
+
+.mw-stat-bar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.mw-stat-bar i { height: 17px; background: rgba(236, 230, 204, 0.14); transform: skewX(-22deg); }
+
+.specs-modal:not(.hidden) .mw-stat-bar i.lit {
+  animation: mwFill 0.22s var(--d) both ease-out;
+}
+.mw-stat-bar i.lit { background: linear-gradient(180deg, var(--mw-yellow), var(--mw-orange)); box-shadow: 0 0 8px rgba(243, 154, 18, 0.6); }
+
+@keyframes mwFill {
+  from { opacity: 0; transform: skewX(-22deg) scaleY(2); filter: brightness(2.4); }
+  to { opacity: 1; transform: skewX(-22deg) scaleY(1); filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specs-modal:not(.hidden) .mw-stat-bar i.lit { animation: none; }
+}
+
+.mw-perf-note { margin-top: 10px; font-size: 0.72rem; color: #8f886d; text-align: right; }
+html .specs-credit { grid-column: 1 / -1; grid-row: 3; align-self: end; border: none; text-align: right; }
+
+/* Barre d'invites en pied d'écran */
+.specs-modal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  border-top: 2px solid rgba(236, 230, 204, 0.45);
+  background: #000;
+  pointer-events: none;
+}
+
+html .specs-sheet-head .hotspot-close,
+html .specs-sheet-head .hotspot-close:hover {
+  position: fixed;
+  top: auto;
+  right: auto;
+  left: 4vw;
+  bottom: 15px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: 32px;
+  border: none;
+  background: none;
+  color: #fff;
+  font: italic 900 1.2rem var(--mw-head);
+  text-transform: uppercase;
+}
+html .specs-sheet-head .hotspot-close:hover { color: var(--mw-yellow); }
+.hotspot-close kbd {
+  padding: 2px 8px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  font: 900 0.85rem var(--mw-head);
+  font-style: normal;
+}
+
+/* ---------- Panneaux des chapitres, garage et points d'intérêt ---------- */
+html .story-card,
+html .configurator-panel,
+html .hotspot-card {
+  border: none;
+  border-left: 5px solid var(--mw-orange);
+  background: var(--mw-grain), linear-gradient(105deg, rgba(0, 0, 0, 0.9), rgba(14, 11, 2, 0.76));
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+}
+
+html .citroen-kicker {
+  display: inline-block;
+  padding: 1px 20px 1px 9px;
+  background: var(--mw-orange);
+  color: var(--mw-ink);
+  font: italic 800 0.9rem var(--mw-head);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+html .section-title,
+html .config-title,
+html .hotspot-title {
+  font-family: var(--mw-head);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #000;
+}
+html .section-title { font-size: clamp(1.9rem, 2.9vw, 2.8rem); }
+html .config-title { font-size: 2.4rem; }
+
+html .data-row { padding: 0.45rem 12px; border: none; font: italic 700 1.05rem var(--mw-head); text-transform: uppercase; }
+html .data-row:nth-child(odd) { background: rgba(236, 230, 204, 0.09); }
+html .data-row strong { font: italic 900 1.2rem var(--mw-head); color: var(--mw-yellow); }
+
+html .citroen-btn-primary,
+html .citroen-btn-outline {
+  font: italic 900 1.15rem var(--mw-head);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+html .citroen-btn-primary { background: linear-gradient(180deg, var(--mw-yellow), var(--mw-orange)); border: none; color: var(--mw-ink); }
+html .citroen-btn-outline { background: rgba(236, 230, 204, 0.14); border: none; }
+html .citroen-btn-outline:hover { background: var(--mw-bone); }
+
+html .swatch-label,
+html .config-field-label,
+html .config-price-label { font-family: var(--mw-head); font-style: italic; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; }
+html .swatch-btn.active { background: linear-gradient(180deg, var(--mw-yellow), var(--mw-orange)); border-color: transparent; }
+html .swatch-btn.active .swatch-label { color: var(--mw-ink); }
+html .config-price { font: italic 900 2.7rem / 1 var(--mw-head); color: var(--mw-yellow); }
+
+/* ---------- Adaptation ---------- */
+/* Pendant la fiche, le menu principal s'efface complètement */
+body:has(#specs-modal:not(.hidden)) .mw-menu,
+body:has(#specs-modal:not(.hidden)) .mw-prompts,
+body:has(#specs-modal:not(.hidden)) .mw-logo,
+body:has(#specs-modal:not(.hidden)) .scroll-story { visibility: hidden; }
+
+@media (max-height: 920px) and (min-width: 861px) {
+  html .specs-sheet-head { margin-bottom: 2vh; padding-block: 1.6vh 0.8vh; }
+  html .specs-sheet-head h2 { font-size: 2.8rem; }
+  html .specs-group h3 { font-size: 1.05rem; margin-bottom: 3px; }
+  .specs-group + .specs-group { margin-top: 1.2vh; }
+  html .specs-credit { margin-top: 4px; padding-top: 0; }
+  html .specs-group dl > div { padding-block: 0; font-size: 0.98rem; }
+  html .specs-group dd { font-size: 1.05rem; }
+  .mw-stat { margin-top: 0.8vh; }
+}
+
+@media (max-width: 860px) {
+  html .specs-sheet { display: block; pointer-events: auto; }
+  .mw-perf { margin-top: 20px; }
+  html .specs-credit { text-align: left; }
+}

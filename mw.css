@@ -1,0 +1,353 @@
+/* ==========================================================================
+   INTERFACE « JEU DE COURSE 2005 » — mise en page d'un menu principal de garage
+   Chargé après menus.css. Pour revenir à l'ancienne interface, retirer
+   les balises mw.css et mwMenu.js dans index.html.
+   ========================================================================== */
+html,
+html[data-theme="golden"],
+html[data-theme="day"],
+html[data-theme="night"] {
+  --gold: #e9b52a;
+  --cream: #f3efdc;
+
+  --citroen-red: #e9b52a;
+  --citroen-red-hover: #ffd152;
+  --bg-surface: rgba(6, 6, 2, 0.74);
+  --bg-surface-solid: #0c0b05;
+  --surface-subtle: rgba(243, 239, 220, 0.05);
+  --surface-hover: rgba(233, 181, 42, 0.18);
+  --surface-active: rgba(233, 181, 42, 0.24);
+  --border: rgba(243, 239, 220, 0.18);
+  --border-strong: rgba(243, 239, 220, 0.34);
+  --text-main: #f3efdc;
+  --text-secondary: #d3cdb2;
+  --text-muted: #9a9478;
+  --shadow-panel: none;
+  --header-h: 0px;
+
+  --font-display: 'Saira Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-sans: 'Saira Semi Condensed', Arial, sans-serif;
+  --font-gothic: 'Pirata One', 'Old English Text MT', serif;
+  --font-tag: 'Sedgwick Ave Display', 'Permanent Marker', cursive;
+}
+
+/* La barre du haut et l'ancien dock restent dans la page mais ne s'affichent plus */
+.site-header,
+.quick-rig-dock { display: none !important; }
+
+/* ---------- Image : nuit jaune-olive, noirs bouchés, fumée blanche ---------- */
+#webgl-canvas { filter: sepia(0.68) hue-rotate(4deg) saturate(1.15) contrast(1.2) brightness(0.8); }
+
+.canvas-stage::before,
+.canvas-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.canvas-stage::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 82% 66% at 52% 55%, transparent 38%, rgba(3, 3, 0, 0.88) 100%),
+    linear-gradient(180deg, rgba(3, 3, 0, 0.82) 0%, transparent 34%, transparent 68%, rgba(3, 3, 0, 0.85) 100%);
+}
+
+.canvas-stage::after {
+  left: -8%;
+  right: -8%;
+  bottom: -6%;
+  height: 46%;
+  background:
+    radial-gradient(ellipse 17% 30% at 9% 62%, rgba(232, 227, 204, 0.52), transparent 72%),
+    radial-gradient(ellipse 11% 20% at 19% 78%, rgba(232, 227, 204, 0.46), transparent 72%),
+    radial-gradient(ellipse 22% 22% at 36% 90%, rgba(232, 227, 204, 0.30), transparent 72%),
+    radial-gradient(ellipse 14% 24% at 60% 86%, rgba(232, 227, 204, 0.24), transparent 72%),
+    radial-gradient(ellipse 18% 34% at 92% 58%, rgba(232, 227, 204, 0.36), transparent 72%);
+  filter: blur(9px);
+  animation: mwSmoke 13s ease-in-out infinite alternate;
+}
+
+body.driving-mode-active .canvas-stage::after,
+body.cockpit-mode-active .canvas-stage::after { display: none; }
+
+@keyframes mwSmoke {
+  from { transform: translateX(-2.5%) scaleY(0.92); }
+  to { transform: translateX(2.5%) scaleY(1.08); }
+}
+
+/* ---------- Titre tagué ---------- */
+.mw-logo {
+  position: fixed;
+  top: 1vh;
+  left: 50%;
+  z-index: 20;
+  width: min(860px, 90vw, 108vh);
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.9));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.mw-at-top .mw-logo { opacity: 1; }
+
+.mw-logo-heading text {
+  font: italic 900 56px 'Saira Semi Condensed', Arial, sans-serif;
+  fill: #ffffff;
+  stroke: #050503;
+  stroke-width: 12px;
+  stroke-linejoin: miter;
+  paint-order: stroke fill;
+}
+
+.mw-tag text { font-family: var(--font-tag); text-anchor: middle; stroke-linejoin: miter; stroke-miterlimit: 3; }
+.mw-tag-outline { fill: #050503; stroke: #050503; stroke-width: 24px; }
+.mw-tag-body { fill: #ffffff; stroke: #ffffff; stroke-width: 8px; }
+.mw-tag-fill { fill: #ffffff; }
+.mw-tag-shadow { opacity: 0.9; }
+
+.mw-logo-spikes { fill: #ffffff; stroke: #050503; stroke-width: 9px; paint-order: stroke fill; }
+.mw-logo-drips { fill: #ffffff; stroke: #050503; stroke-width: 5px; paint-order: stroke fill; }
+.mw-logo-splat { fill: #b2331b; stroke: #050503; stroke-width: 4px; paint-order: stroke fill; }
+
+/* ---------- Menu principal ---------- */
+.mw-menu {
+  position: fixed;
+  right: 2.4vw;
+  bottom: 1.6vh;
+  z-index: 38;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--cream);
+}
+
+.mw-menu-title {
+  font-family: var(--font-gothic);
+  font-size: clamp(2.3rem, 4.4vw, 3.9rem);
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #000, 0 0 16px #000;
+  padding-right: 3.2rem;
+}
+
+.mw-menu-row { display: flex; align-items: flex-start; gap: 4px; }
+.mw-items { display: flex; align-items: flex-start; gap: 6px; }
+
+.mw-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  padding: 18px 0 0;
+  color: var(--cream);
+  transition: transform 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+}
+
+.mw-item svg { width: 48px; height: 48px; filter: drop-shadow(2px 3px 0 #000); }
+.mw-item span { visibility: hidden; margin-top: 8px; font-size: 1.05rem; font-weight: 700; white-space: nowrap; text-shadow: 2px 2px 0 #000; }
+.mw-slot-1 { opacity: 0.82; }
+.mw-slot-2 { opacity: 0.55; }
+.mw-slot-3 { opacity: 0.3; }
+.mw-item:hover { opacity: 1; color: #ffffff; transform: translateY(-3px); }
+.mw-item:hover span { visibility: visible; font-size: 0.9rem; }
+
+.mw-slot-0 { width: 136px; padding-top: 8px; }
+.mw-slot-0 svg { width: 72px; height: 72px; color: #ffffff; filter: drop-shadow(0 0 9px rgba(255, 236, 170, 0.75)) drop-shadow(2px 3px 0 #000); }
+.mw-slot-0 span,
+.mw-slot-0:hover span { visibility: visible; font-size: 1.35rem; color: #ffffff; }
+
+/* Crochets dorés autour du choix courant */
+.mw-slot-0::before,
+.mw-slot-0::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  width: 14px;
+  height: 66px;
+  border: 3px solid var(--gold);
+  filter: drop-shadow(0 0 5px rgba(233, 181, 42, 0.8));
+}
+.mw-slot-0::before { left: 14px; border-right: none; transform: skewX(-8deg); }
+.mw-slot-0::after { right: 14px; border-left: none; transform: skewX(-8deg); }
+
+.mw-arrow {
+  margin-top: 28px;
+  padding: 0 6px;
+  font-size: 2.3rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -4px;
+  text-shadow: 2px 3px 0 #000;
+}
+.mw-prev { color: rgba(243, 239, 220, 0.45); }
+.mw-next { color: var(--gold); }
+.mw-arrow:hover { color: #ffffff; }
+
+/* ---------- Profil et invites clavier ---------- */
+.mw-prompts {
+  position: fixed;
+  left: 2.4vw;
+  bottom: 2.2vh;
+  z-index: 38;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px 22px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.mw-profile { grid-column: 1 / -1; font-size: 1.15rem; margin-bottom: 6px; }
+.mw-prompt { display: inline-flex; align-items: center; gap: 7px; text-align: left; font-weight: 700; }
+button.mw-prompt:hover { color: var(--gold); }
+
+.mw-prompt kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  background: #0b0b08;
+  color: #ffffff;
+  font: 800 0.72rem var(--font-display);
+  text-shadow: none;
+}
+
+body.driving-mode-active .mw-menu,
+body.driving-mode-active .mw-prompts,
+body.driving-mode-active .mw-logo,
+body.intro-cinematic-active .mw-menu,
+body.intro-cinematic-active .mw-prompts,
+body.intro-cinematic-active .mw-logo,
+body.free-mode-active .mw-logo,
+body.cockpit-mode-active .mw-logo,
+body:has(#preloader:not(.loaded)) .mw-logo { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- Chapitres : panneaux de sous-menu ---------- */
+.story-section { padding: 4vh 4.2vw 190px; }
+.story-section.layout-configurator { padding-bottom: 232px; }
+
+/* À l'accueil, seul le titre et le menu sont visibles */
+#chap-hero .hero-card { visibility: hidden; }
+
+.story-card,
+.configurator-panel,
+.hotspot-card,
+.specs-sheet {
+  border: none;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid rgba(243, 239, 220, 0.4);
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(243, 239, 220, 0.035) 0 1px, transparent 1px 4px),
+    rgba(5, 5, 1, 0.76);
+}
+
+.citroen-kicker {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.section-title,
+.config-title,
+.specs-sheet-head h2,
+.hotspot-title {
+  font-family: var(--font-gothic);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.04;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #000;
+}
+.section-title { font-size: clamp(2rem, 3vw, 2.8rem); }
+.config-title { font-size: 2.3rem; }
+
+.citroen-btn-primary,
+.citroen-btn-outline,
+.swatch-btn,
+.mini-cam-btn,
+.config-Preset-pills,
+.hotspot-close,
+.preset-pill,
+.preset-pill:first-child,
+.preset-pill:last-child,
+.citroen-segmented-bar,
+.nfs-cam-dock,
+.nfs-cam-dock .drive-cam-btn,
+.nfs-cam-dock .cockpit-exit-pill,
+.seg-glider,
+.nfs-return-btn,
+.nfs-keycap-btn,
+.mw-skip-btn,
+.cam-icon-btn[data-tooltip]::after { border-radius: 0; }
+
+.citroen-btn-primary,
+.citroen-btn-outline { text-transform: none; font-size: 1rem; font-weight: 800; }
+.citroen-btn-primary,
+.citroen-btn-primary:hover { color: #0b0b05; }
+.citroen-btn-outline { background: transparent; border-color: var(--border-strong); color: var(--cream); }
+.citroen-btn-outline:hover { background: var(--cream); border-color: var(--cream); color: #0b0b05; }
+
+.swatch-btn,
+.swatch-btn:hover { background: transparent; border: 2px solid transparent; }
+.swatch-btn:hover { border-color: var(--border-strong); }
+.swatch-btn.active { background: var(--surface-active); border-color: var(--gold); }
+.swatch-duo { border-radius: 0; border: 1px solid var(--cream); width: 42px; height: 26px; box-shadow: none; }
+.config-price { color: var(--gold); }
+.config-Preset-pills { background: var(--surface-subtle); }
+.mini-cam-btn:hover { background: var(--gold); color: #0b0b05; }
+.citroen-checkbox input { accent-color: var(--gold); }
+
+.citroen-segmented-bar,
+.nfs-cam-dock { background: rgba(5, 5, 1, 0.82); border: none; border-bottom: 2px solid var(--gold); }
+.preset-pill.active,
+.seg-glider { background: var(--gold); }
+.preset-pill.active,
+.nfs-cam-dock .drive-cam-btn.active { color: #0b0b05; }
+.camera-presets-bar { top: 3vh; }
+
+.nfs-return-btn,
+.nfs-keycap-btn,
+.nfs-keycap-btn:hover { background: rgba(5, 5, 1, 0.82); border: 2px solid var(--cream); color: var(--cream); }
+.nfs-return-btn:hover,
+.nfs-keycap-btn:hover,
+.nfs-keycap-btn:active,
+.nfs-keycap-btn.is-pressed { background: var(--gold); color: #0b0b05; }
+
+.hotspot-card { bottom: 170px; }
+.hotspot-pin { border-radius: 0; rotate: 45deg; border: 2px solid #000; color: #0b0b05; }
+
+/* ---------- Adaptation ---------- */
+@media (max-height: 760px) and (min-width: 781px) {
+  .story-card { padding: 1.2rem 1.5rem; }
+  .story-card .story-body + .story-body { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .mw-prompts { display: none; }
+}
+
+@media (max-width: 780px) {
+  .mw-menu { right: 0; left: 0; bottom: 0; align-items: center; padding-bottom: 6px; background: linear-gradient(transparent, rgba(3, 3, 0, 0.95) 40%); }
+  .mw-menu-title { padding: 0; font-size: 2rem; }
+  .mw-item { width: 60px; }
+  .mw-item svg { width: 36px; height: 36px; }
+  .mw-slot-0 { width: 116px; }
+  .mw-slot-0 svg { width: 56px; height: 56px; }
+  .mw-slot-0::before, .mw-slot-0::after { height: 50px; }
+  .mw-slot-3 { display: none; }
+  .story-section,
+  .story-section.layout-configurator { padding: 1rem 0.75rem 170px; }
+}
