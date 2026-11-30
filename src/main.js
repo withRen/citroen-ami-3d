@@ -1,5 +1,5 @@
 import { AmiExperience } from './scene.js?v=32';
-import { startIntroMusic } from './music.js?v=1';
+import { initMusic, restartMusic } from './music.js?v=2';
 import { AMI_PACKS, CAMERA_PRESETS, CHAPTERS, HOTSPOTS } from './data.js?v=16';
 
 const canvas = document.getElementById('webgl-canvas');
@@ -123,8 +123,27 @@ function updateSymmetricTrace(strokeL, strokeR, sparkL, sparkR, progress) {
   }
 }
 
+// L'animation de chargement ne démarre qu'avec la musique (voir music.js)
+let musicGateOpen = false;
+const preloaderStart = document.getElementById('preloader-start');
+initMusic({
+  onReady: () => {
+    musicGateOpen = true;
+    if (preloaderStart) preloaderStart.hidden = true;
+  },
+  onBlocked: () => {
+    if (preloaderStart) preloaderStart.hidden = false;
+  }
+});
+
 function updatePreloaderFrame(now = performance.now()) {
   if (revealTriggered) return;
+
+  if (!musicGateOpen) {
+    lastPreloaderTick = now;
+    requestAnimationFrame(updatePreloaderFrame);
+    return;
+  }
 
   const frameDt = Math.max(0, Math.min(34, now - lastPreloaderTick));
   lastPreloaderTick = now;
@@ -179,7 +198,6 @@ function updatePreloaderFrame(now = performance.now()) {
     // Start the Need for Speed: Most Wanted entrance right as the obsidian curtain opens!
     if (experience) {
       experience.playMostWantedIntro();
-      startIntroMusic();
     }
     setTimeout(() => {
       preloader.classList.add('loaded');
@@ -683,7 +701,7 @@ if (btnReplayIntro) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (experience) {
       experience.playMostWantedIntro();
-      startIntroMusic();
+      restartMusic();
     }
   });
 }
