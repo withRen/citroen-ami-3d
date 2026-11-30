@@ -740,7 +740,7 @@ export class AmiWorldEnvironment {
     header.castShadow = true;
     portalGroup.add(header);
 
-    const signTex = createChannelSignTexture('CITROËN URBAN GARAGE', 'ATELIER ÉLECTRIQUE // BAY 01');
+    const signTex = createChannelSignTexture('CITROËN URBAN GARAGE', 'ELECTRIC WORKSHOP // BAY 01');
     const signMat = new THREE.MeshStandardMaterial({
       map: signTex,
       emissive: new THREE.Color(0xffffff),

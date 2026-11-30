@@ -36,18 +36,18 @@ function nextChapter() {
 }
 
 const ITEMS = [
-  { icon: 'race', label: 'Essai route', run: () => press('ctrl-rolling') },
+  { icon: 'race', label: 'Test drive', run: () => press('ctrl-rolling') },
   { icon: 'garage', label: 'Garage', run: () => goTo('chap-configurateur') },
-  { icon: 'view', label: 'Vue 360°', run: () => press('btn-free-mode') },
-  { icon: 'tour', label: 'Visite', run: nextChapter },
+  { icon: 'view', label: '360° view', run: () => press('btn-free-mode') },
+  { icon: 'tour', label: 'Tour', run: nextChapter },
   { icon: 'cockpit', label: 'Cockpit', run: () => press('ctrl-cockpit') },
-  { icon: 'doors', label: 'Portes', run: () => press('ctrl-doors') },
-  { icon: 'windows', label: 'Vitres', run: () => press('ctrl-windows') },
-  { icon: 'lights', label: 'Phares', run: () => press('ctrl-lights') },
+  { icon: 'doors', label: 'Doors', run: () => press('ctrl-doors') },
+  { icon: 'windows', label: 'Windows', run: () => press('ctrl-windows') },
+  { icon: 'lights', label: 'Headlights', run: () => press('ctrl-lights') },
   { icon: 'size', label: 'Dimensions', run: () => press('ctrl-blueprint') },
-  { icon: 'specs', label: 'Fiche technique', run: () => press('btn-specs-modal') },
-  { icon: 'mood', label: 'Ambiance', run: () => press('btn-theme-toggle') },
-  { icon: 'movie', label: 'Cinématique', run: () => press('btn-replay-intro') },
+  { icon: 'specs', label: 'Spec sheet', run: () => press('btn-specs-modal') },
+  { icon: 'mood', label: 'Mood', run: () => press('btn-theme-toggle') },
+  { icon: 'movie', label: 'Cutscene', run: () => press('btn-replay-intro') },
   { icon: 'photo', label: 'Capture', run: () => press('ctrl-photo') }
 ];
 
@@ -59,21 +59,21 @@ root.className = 'mw-ui';
 root.innerHTML = `
   <svg class="mw-logo" aria-hidden="true"></svg>
 
-  <nav class="mw-menu" aria-label="Menu principal">
-    <div class="mw-menu-title">menu principal</div>
+  <nav class="mw-menu" aria-label="Main menu">
+    <div class="mw-menu-title">main menu</div>
     <div class="mw-menu-row">
-      <button type="button" class="mw-arrow mw-prev" aria-label="Choix précédent">‹‹</button>
+      <button type="button" class="mw-arrow mw-prev" aria-label="Previous option">‹‹</button>
       <div class="mw-items"></div>
-      <button type="button" class="mw-arrow mw-next" aria-label="Choix suivant">››</button>
+      <button type="button" class="mw-arrow mw-next" aria-label="Next option">››</button>
     </div>
   </nav>
 
   <div class="mw-prompts">
     <div class="mw-profile">ami_driver</div>
-    <button type="button" class="mw-prompt" data-prompt="back"><kbd>Échap</kbd>Retour</button>
-    <button type="button" class="mw-prompt" data-prompt="specs"><kbd>1</kbd>Fiche technique</button>
-    <span class="mw-prompt mw-prompt-keys"><kbd>←</kbd><kbd>→</kbd>Choisir</span>
-    <span class="mw-prompt mw-prompt-keys"><kbd>Entrée</kbd>Valider</span>
+    <button type="button" class="mw-prompt" data-prompt="back"><kbd>Esc</kbd>Back</button>
+    <button type="button" class="mw-prompt" data-prompt="specs"><kbd>1</kbd>Spec sheet</button>
+    <span class="mw-prompt mw-prompt-keys"><kbd>←</kbd><kbd>→</kbd>Select</span>
+    <span class="mw-prompt mw-prompt-keys"><kbd>Enter</kbd>Confirm</span>
   </div>
 `;
 document.body.appendChild(root);

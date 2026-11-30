@@ -2,10 +2,10 @@ export const AMI_PACKS = [
   {
     id: 'my-ami-orange',
     name: 'My Ami Orange',
-    badge: 'Édition Signature',
-    tagline: 'L’icône urbaine vitaminée aux gélules et enjoliveurs Orange vif.',
-    price: '8 390 €',
-    lease: 'dès 29,99 € / mois',
+    badge: 'Signature Edition',
+    tagline: 'The zesty urban icon with bright Orange accents and wheel trims.',
+    price: '€8,390',
+    lease: 'from €29.99 / month',
     swatchPrimary: '#7B889B',
     swatchAccent: '#FF5E1A',
     uiAccent: '#FF5E1A',
@@ -16,11 +16,11 @@ export const AMI_PACKS = [
   },
   {
     id: 'my-ami-bleu',
-    name: 'My Ami Bleu',
-    badge: '100% Ëlectrique',
-    tagline: 'Accents Bleu Cobalt graphiques inspirés de l’univers ë-mobilité Citroën.',
-    price: '8 390 €',
-    lease: 'dès 29,99 € / mois',
+    name: 'My Ami Blue',
+    badge: '100% Ëlectric',
+    tagline: 'Graphic Cobalt Blue accents inspired by Citroën’s ë-mobility world.',
+    price: '€8,390',
+    lease: 'from €29.99 / month',
     swatchPrimary: '#788CA4',
     swatchAccent: '#0088DF',
     uiAccent: '#0088DF',
@@ -32,10 +32,10 @@ export const AMI_PACKS = [
   {
     id: 'my-ami-khaki',
     name: 'My Ami Khaki',
-    badge: 'Esprit Baroudeur',
-    tagline: 'Teinte minérale Olive-Khaki taillée pour l’exploration urbaine.',
-    price: '8 390 €',
-    lease: 'dès 29,99 € / mois',
+    badge: 'Adventurer Spirit',
+    tagline: 'A mineral Olive-Khaki shade cut out for urban exploring.',
+    price: '€8,390',
+    lease: 'from €29.99 / month',
     swatchPrimary: '#6F7A63',
     swatchAccent: '#8CA84E',
     uiAccent: '#6F9236',
@@ -47,10 +47,10 @@ export const AMI_PACKS = [
   {
     id: 'my-ami-tonic',
     name: 'My Ami Tonic',
-    badge: 'Haute Énergie',
-    tagline: 'Contraste audacieux entre carrosserie Graphite et ponctuations Citron-Lime.',
-    price: '8 990 €',
-    lease: 'dès 34,99 € / mois',
+    badge: 'High Energy',
+    tagline: 'A bold contrast between Graphite bodywork and Lemon-Lime highlights.',
+    price: '€8,990',
+    lease: 'from €34.99 / month',
     swatchPrimary: '#626B70',
     swatchAccent: '#C9DC14',
     uiAccent: '#9FB300',
@@ -62,10 +62,10 @@ export const AMI_PACKS = [
   {
     id: 'my-ami-peps',
     name: 'Ami Night Sepia',
-    badge: 'Nouvelle Teinte',
-    tagline: 'Robe chaude Night Sepia ambrée associée aux stickers acidulés Peps.',
-    price: '8 590 €',
-    lease: 'dès 32,99 € / mois',
+    badge: 'New Colour',
+    tagline: 'A warm amber Night Sepia finish paired with tangy Peps stickers.',
+    price: '€8,590',
+    lease: 'from €32.99 / month',
     swatchPrimary: '#715D52',
     swatchAccent: '#FF8A1F',
     uiAccent: '#EA6B12',
@@ -76,11 +76,11 @@ export const AMI_PACKS = [
   },
   {
     id: 'ami-original',
-    name: 'Ami Originale',
-    badge: 'Essentielle',
-    tagline: 'La pureté du design fonctionnel Bleu-Gris sur jantes acier 14 pouces.',
-    price: '7 990 €',
-    lease: 'dès 19,99 € / mois',
+    name: 'Ami Original',
+    badge: 'Essential',
+    tagline: 'Pure functional design in Blue-Grey on 14-inch steel wheels.',
+    price: '€7,990',
+    lease: 'from €19.99 / month',
     swatchPrimary: '#7B889B',
     swatchAccent: '#CBD5E1',
     uiAccent: '#475569',
@@ -115,7 +115,7 @@ export const CHAPTERS = [
   {
     id: 'symetrie',
     index: '02',
-    label: 'Symétrie & Portes',
+    label: 'Symmetry & Doors',
     layout: 'right',
     camera: {
       pos: [4.25, 1.52, -1.55],
@@ -135,7 +135,7 @@ export const CHAPTERS = [
   {
     id: 'agilite',
     index: '03',
-    label: 'Ultra-Compacité',
+    label: 'Ultra-Compact',
     layout: 'left',
     camera: {
       pos: [-3.65, 2.88, 3.55],
@@ -155,7 +155,7 @@ export const CHAPTERS = [
   {
     id: 'habitacle',
     index: '04',
-    label: 'Vie à Bord',
+    label: 'Life on Board',
     layout: 'right',
     camera: {
       pos: [2.32, 1.56, -0.58],
@@ -175,7 +175,7 @@ export const CHAPTERS = [
   {
     id: 'energie',
     index: '05',
-    label: 'Recharge 220V',
+    label: '220V Charging',
     layout: 'left',
     camera: {
       pos: [-3.42, 1.44, -2.55],
@@ -195,7 +195,7 @@ export const CHAPTERS = [
   {
     id: 'configurateur',
     index: '06',
-    label: 'Atelier My Ami',
+    label: 'My Ami Workshop',
     layout: 'center-bottom',
     camera: {
       pos: [3.55, 1.66, 3.35],
@@ -215,12 +215,12 @@ export const CHAPTERS = [
 ];
 
 export const CAMERA_PRESETS = {
-  hero: { label: '3/4 Avant', pos: [3.45, 1.58, 3.65], target: [0.0, 0.94, 0.05], fov: 37 },
-  front: { label: 'Face Avant', pos: [0.0, 1.24, 4.55], target: [0.0, 0.98, 0.0], fov: 34 },
-  side: { label: 'Profil', pos: [4.65, 1.26, 0.0], target: [0.0, 0.98, 0.0], fov: 34 },
-  rear: { label: 'Arrière', pos: [-2.65, 1.48, -3.95], target: [0.0, 0.96, 0.0], fov: 36 },
-  cockpit: { label: 'Habitacle', pos: [2.15, 1.55, -0.52], target: [-0.08, 1.18, 0.36], fov: 43 },
-  top: { label: 'Toit Panoramique', pos: [0.05, 4.85, 1.25], target: [0.0, 0.85, 0.0], fov: 38 }
+  hero: { label: '3/4 Front', pos: [3.45, 1.58, 3.65], target: [0.0, 0.94, 0.05], fov: 37 },
+  front: { label: 'Front', pos: [0.0, 1.24, 4.55], target: [0.0, 0.98, 0.0], fov: 34 },
+  side: { label: 'Side', pos: [4.65, 1.26, 0.0], target: [0.0, 0.98, 0.0], fov: 34 },
+  rear: { label: 'Rear', pos: [-2.65, 1.48, -3.95], target: [0.0, 0.96, 0.0], fov: 36 },
+  cockpit: { label: 'Interior', pos: [2.15, 1.55, -0.52], target: [-0.08, 1.18, 0.36], fov: 43 },
+  top: { label: 'Panoramic Roof', pos: [0.05, 4.85, 1.25], target: [0.0, 0.85, 0.0], fov: 38 }
 };
 
 export const HOTSPOTS = [
@@ -228,10 +228,10 @@ export const HOTSPOTS = [
     id: 'door-driver',
     position: [0.91, 1.06, -0.05],
     normal: [1, 0, 0],
-    title: 'Portes Antagonistes Symétriques',
-    subtitle: 'Ingénierie maline',
-    description: 'Les deux portes sont strictement identiques : ouverture inversée à charnière arrière côté conducteur pour un accès dégagé, et classique côté passager.',
-    actionLabel: 'Actionner les portes',
+    title: 'Symmetrical Opposite-Hinged Doors',
+    subtitle: 'Clever engineering',
+    description: 'Both doors are exactly the same part: rear-hinged on the driver’s side for easy access, and conventionally hinged on the passenger side.',
+    actionLabel: 'Operate the doors',
     action: 'toggleDoors',
     camera: { pos: [3.55, 1.48, -1.2], target: [0.25, 1.02, -0.05], fov: 37 }
   },
@@ -239,10 +239,10 @@ export const HOTSPOTS = [
     id: 'window-2cv',
     position: [0.83, 1.45, 0.08],
     normal: [1, 0.2, 0],
-    title: 'Vitres Battantes Héritage 2CV',
-    subtitle: 'Clin d’œil historique',
-    description: 'Hommage direct à la mythique Citroën 2CV de 1948 : les demi-vitres latérales en verre trempé basculent vers le haut d’un geste simple.',
-    actionLabel: 'Basculer les vitres',
+    title: '2CV-Heritage Flip-Up Windows',
+    subtitle: 'A nod to history',
+    description: 'A direct tribute to the legendary 1948 Citroën 2CV: the tempered-glass half side windows flip up in one simple motion.',
+    actionLabel: 'Flip the windows',
     action: 'toggleWindows',
     camera: { pos: [2.65, 1.62, 0.65], target: [0.45, 1.36, 0.05], fov: 36 }
   },
@@ -250,10 +250,10 @@ export const HOTSPOTS = [
     id: 'led-front',
     position: [0.58, 1.04, 1.58],
     normal: [0.2, 0, 1],
-    title: 'Signature LED Expressive',
-    subtitle: 'Avant & Arrière identiques',
-    description: 'Seule la couleur des optiques LED différencie la proue (blanc) de la poupe (rouge), réduisant drastiquement le nombre de pièces de carrosserie.',
-    actionLabel: 'Commuter les feux LED',
+    title: 'Expressive LED Signature',
+    subtitle: 'Identical front & rear',
+    description: 'Only the colour of the LED lamps tells the front (white) from the rear (red), drastically reducing the number of body parts.',
+    actionLabel: 'Toggle the LED lights',
     action: 'toggleLights',
     camera: { pos: [1.65, 1.28, 3.65], target: [0.15, 0.98, 1.1], fov: 35 }
   },
@@ -261,10 +261,10 @@ export const HOTSPOTS = [
     id: 'panoramic-roof',
     position: [0.0, 1.98, 0.02],
     normal: [0, 1, 0],
-    title: 'Toit Vitré Panoramique',
-    subtitle: 'Luminosité à 360°',
-    description: 'De série sur toutes les versions, le toit panoramique s’associe au large pare-brise et à la lunette arrière pour représenter 50 % de la surface haute.',
-    actionLabel: 'Vue zénithale',
+    title: 'Panoramic Glass Roof',
+    subtitle: '360° brightness',
+    description: 'Standard on every version, the panoramic roof combines with the wide windscreen and rear window to make up 50% of the upper surface.',
+    actionLabel: 'Top-down view',
     action: 'focusOnly',
     camera: { pos: [1.85, 3.65, 2.15], target: [0.0, 1.35, 0.0], fov: 38 }
   },
@@ -273,9 +273,9 @@ export const HOTSPOTS = [
     position: [0.18, 1.29, 0.36],
     normal: [0.4, 0.4, 0.6],
     title: 'Cockpit Digital & My Ami Play',
-    subtitle: 'Connectivité intuitive',
-    description: 'Compteur numérique monochrome sur la colonne, sélecteur D / N / R épuré et station d’accueil centrale transformant votre smartphone en tableau de bord.',
-    actionLabel: 'Ouvrir & voir le cockpit',
+    subtitle: 'Intuitive connectivity',
+    description: 'A monochrome digital display on the column, a clean D / N / R selector and a central dock that turns your smartphone into the dashboard.',
+    actionLabel: 'Open & view the cockpit',
     action: 'openCockpit',
     camera: { pos: [2.15, 1.56, -0.52], target: [-0.08, 1.18, 0.36], fov: 43 }
   },
@@ -283,10 +283,10 @@ export const HOTSPOTS = [
     id: 'wheels-turning',
     position: [0.82, 0.38, 1.13],
     normal: [1, 0.1, 0.4],
-    title: 'Agilité Record : Ø 7,20 m',
-    subtitle: 'Roues 14" aux 4 coins',
-    description: 'Sans porte-à-faux, Citroën Ami affiche un diamètre de braquage de seulement 7,20 m pour faire demi-tour dans les ruelles les plus étroites.',
-    actionLabel: 'Afficher le rayon 3D',
+    title: 'Record Agility: Ø 7.20 m',
+    subtitle: '14" wheels at all 4 corners',
+    description: 'With no overhangs, the Citroën Ami has a turning circle of just 7.20 m, enough to U-turn in the narrowest of streets.',
+    actionLabel: 'Show the 3D radius',
     action: 'toggleBlueprint',
     camera: { pos: [2.95, 2.25, 3.15], target: [0.0, 0.65, 0.25], fov: 39 }
   }

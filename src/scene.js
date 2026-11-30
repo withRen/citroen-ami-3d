@@ -738,17 +738,17 @@ export class AmiExperience {
     this.blueprintGroup.add(new THREE.Line(boxLineGeo, boxLineMat));
     this.blueprintMaterials.push({ mat: boxLineMat, baseOpacity: 0.85, tintable: false });
 
-    const lblTurn = createFloorLabelSprite('Ø 7,20 m', 'DIAMÈTRE DE BRAQUAGE', '#FF5E1A');
+    const lblTurn = createFloorLabelSprite('Ø 7.20 m', 'TURNING CIRCLE', '#FF5E1A');
     lblTurn.position.set(0, 0.22, outerRadius + 0.12);
     this.blueprintGroup.add(lblTurn);
     this.blueprintMaterials.push({ mat: lblTurn.material, baseOpacity: 0.96, tintable: false });
 
-    const lblLen = createFloorLabelSprite('2,41 m', 'LONGUEUR ULTRA-COMPACTE', '#38BDF8');
+    const lblLen = createFloorLabelSprite('2.41 m', 'ULTRA-COMPACT LENGTH', '#38BDF8');
     lblLen.position.set(-1.38, 0.20, 0);
     this.blueprintGroup.add(lblLen);
     this.blueprintMaterials.push({ mat: lblLen.material, baseOpacity: 0.95, tintable: false });
 
-    const lblWidth = createFloorLabelSprite('1,39 m', 'LARGEUR HORS RÉTROVISEURS', '#38BDF8');
+    const lblWidth = createFloorLabelSprite('1.39 m', 'WIDTH EXCL. MIRRORS', '#38BDF8');
     lblWidth.position.set(0, 0.20, -1.94);
     this.blueprintGroup.add(lblWidth);
     this.blueprintMaterials.push({ mat: lblWidth.material, baseOpacity: 0.95, tintable: false });

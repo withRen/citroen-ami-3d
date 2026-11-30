@@ -13,9 +13,8 @@ function el(tag, attrs = {}, parent) {
 // [lettre, échelle, rotation en degrés, décalage vertical]
 const LETTERS = [
   ['A', 1.42, -10, 8], ['M', 1.12, 5, -4], ['i', 0.98, -6, 6], [' '],
-  ['É', 1.06, 7, -2], ['L', 1.2, -8, 10], ['E', 0.9, 6, -6], ['C', 1.08, -5, 4],
-  ['T', 1.22, 8, -8], ['R', 0.96, -7, 8], ['i', 1.04, 5, -4], ['Q', 1.1, -6, 2],
-  ['U', 1.08, 3, 2], ['E', 1.38, -9, 0]
+  ['E', 1.06, 7, -2], ['L', 1.2, -8, 10], ['E', 0.9, 6, -6], ['C', 1.08, -5, 4],
+  ['T', 1.22, 8, -8], ['R', 0.96, -7, 8], ['i', 1.04, 5, -4], ['C', 1.38, -9, 0]
 ];
 
 const BASE_SIZE = 150;
@@ -68,7 +67,7 @@ export async function mountLogo(svg) {
     </g>
 
     <g class="mw-logo-heading" transform="translate(450 90) skewX(-14)">
-      <text text-anchor="middle" textLength="560" lengthAdjust="spacingAndGlyphs">NOUVELLE <tspan font-size="70">CITROËN</tspan></text>
+      <text text-anchor="middle" textLength="560" lengthAdjust="spacingAndGlyphs">ALL-NEW <tspan font-size="70">CITROËN</tspan></text>
     </g>
 
     <g class="mw-tag"></g>
@@ -78,7 +77,7 @@ export async function mountLogo(svg) {
 
   // La largeur des lettres n'est fiable qu'une fois la police chargée
   try {
-    await document.fonts.load(`${BASE_SIZE}px "Sedgwick Ave Display"`, 'AMIÉLECTRQU');
+    await document.fonts.load(`${BASE_SIZE}px "Sedgwick Ave Display"`, 'AMIELECTRC');
   } catch { /* police de secours */ }
   buildTag(svg.querySelector('.mw-tag'));
 }

@@ -1,11 +1,13 @@
-# Citroën Ami — présentation 3D
+# Citroën Ami — 3D showcase
 
-Présentation interactive en Three.js : garage, vue 360°, cockpit, essai urbain et interface inspirée des jeux de course des années 2000.
+Interactive Three.js showcase: garage, 360° view, cockpit, city test drive and a UI inspired by 2000s racing games.
 
-**Projet personnel non officiel**, sans lien avec Citroën, Stellantis ni Electronic Arts. Les marques citées appartiennent à leurs propriétaires. Les tarifs et caractéristiques sont donnés à titre indicatif.
+**Unofficial personal project**, not affiliated with Citroën, Stellantis or Electronic Arts. All trademarks belong to their respective owners. Prices and specifications are indicative only.
 
-Modèle 3D Citroën Ami : Codexito.
+Citroën Ami 3D model: Codexito.
 
-## Lancer en local
+## Run locally
 
-Sous Windows, double-cliquer sur `Lancer-Site.bat`, puis ouvrir http://localhost:8080.
+On Windows, double-click `Lancer-Site.bat`, then open http://localhost:8080.
+
+On a Mac, double-click `Lancer-Perf-Max.command`: it starts a local server and opens Chrome in max-performance mode (dedicated GPU, no background throttling).

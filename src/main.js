@@ -1,4 +1,4 @@
-import { AmiExperience } from './scene.js?v=31';
+import { AmiExperience } from './scene.js?v=32';
 import { AMI_PACKS, CAMERA_PRESETS, CHAPTERS, HOTSPOTS } from './data.js?v=16';
 
 const canvas = document.getElementById('webgl-canvas');
@@ -200,9 +200,9 @@ experience = new AmiExperience(canvas, {
     modelReady = true;
   },
   onError: (err) => {
-    console.error('Erreur chargement GLB Citroën Ami:', err);
+    console.error('Error loading Citroën Ami GLB:', err);
     revealTriggered = true;
-    if (preloaderStatus) preloaderStatus.textContent = 'ERREUR DE CHARGEMENT MODÈLE 3D';
+    if (preloaderStatus) preloaderStatus.textContent = '3D MODEL FAILED TO LOAD';
   },
   onStateChange: (state, pack) => {
     if (ctrlCockpit && experience) ctrlCockpit.classList.toggle('active', experience.cockpitMode);
@@ -357,7 +357,7 @@ function updateConfiguratorUI(pack) {
   configPackTagline.textContent = pack.tagline;
   configPackBadge.textContent = pack.badge;
   configPackPrice.textContent = pack.price;
-  configPackLease.textContent = `ou ${pack.lease}`;
+  configPackLease.textContent = `or ${pack.lease}`;
 
   configSwatches.querySelectorAll('.swatch-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.packId === pack.id);
@@ -411,7 +411,7 @@ function setFreeModeUI(enabled) {
   document.body.classList.toggle('free-mode-active', enabled);
   freeViewHud.classList.toggle('hidden', !enabled);
   freeViewHud.setAttribute('aria-hidden', String(!enabled));
-  freeModeLabel.textContent = enabled ? 'Fermer 360°' : 'Vue 360°';
+  freeModeLabel.textContent = enabled ? 'Close 360°' : '360° View';
   if (!enabled) {
     hotspotCard.classList.add('hidden');
   }
@@ -485,16 +485,16 @@ function handleDrivePhaseTransition(envMode) {
   if (!drivePhaseText) return;
 
   if (envMode === 'EXITING_GARAGE') {
-    drivePhaseText.textContent = 'SORTIE DE L’ATELIER';
+    drivePhaseText.textContent = 'LEAVING THE WORKSHOP';
     drivePhaseText.classList.add('is-visible');
   } else if (envMode === 'CITY_CRUISE') {
-    drivePhaseText.textContent = 'ESSAI URBAIN';
+    drivePhaseText.textContent = 'CITY DRIVE';
     drivePhaseText.classList.add('is-visible');
     phaseHideTimer = setTimeout(() => {
       drivePhaseText.classList.remove('is-visible');
     }, 1500);
   } else if (envMode === 'ENTERING_GARAGE') {
-    drivePhaseText.textContent = 'RETOUR À L’ATELIER';
+    drivePhaseText.textContent = 'BACK TO THE WORKSHOP';
     drivePhaseText.classList.add('is-visible');
   } else {
     drivePhaseText.classList.remove('is-visible');
@@ -619,8 +619,8 @@ btnReturnGarage.addEventListener('click', () => {
 // 3 Photorealistic Lighting Moods: Golden Hour -> Plein Jour -> Nuit Pluvieuse
 const MOOD_CYCLE = [
   { id: 'golden', label: 'Golden Hour' },
-  { id: 'night', label: 'Nuit Pluvieuse' },
-  { id: 'day', label: 'Plein Jour' }
+  { id: 'night', label: 'Rainy Night' },
+  { id: 'day', label: 'Daylight' }
 ];
 let moodIndex = 0;
 

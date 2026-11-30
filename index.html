@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="golden">
+<html lang="en" data-theme="golden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Citroën Ami — 100% Ëlectrique | Présentation & Configurateur 3D</title>
-  <meta name="description" content="Découvrez Citroën Ami en 3D temps réel : design symétrique, portes antagonistes, autonomie 75 km et configurateur My Ami. Projet personnel non officiel." />
+  <title>Citroën Ami — 100% Ëlectric | 3D Showcase & Configurator</title>
+  <meta name="description" content="Discover the Citroën Ami in real-time 3D: symmetrical design, opposite-hinged doors, 75 km range and the My Ami configurator. Unofficial personal project." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,13 +80,13 @@
 
   <!-- Scène 3D WebGL -->
   <div id="canvas-stage" class="canvas-stage">
-    <canvas id="webgl-canvas" aria-label="Modèle 3D interactif Citroën Ami"></canvas>
+    <canvas id="webgl-canvas" aria-label="Interactive 3D model of the Citroën Ami"></canvas>
   </div>
 
   <!-- Barre de Navigation Officielle Style Citroën Moderne -->
   <header class="site-header">
     <div class="header-left">
-      <a href="#chap-hero" class="brand-lockup" id="brand-home" aria-label="Citroën Ami Accueil">
+      <a href="#chap-hero" class="brand-lockup" id="brand-home" aria-label="Citroën Ami home">
         <svg class="brand-oval-logo" viewBox="0 0 40 50" fill="none" aria-hidden="true">
           <path d="M20 2.5C31.2 2.5 36.5 11.2 36.5 25C36.5 38.8 31.2 47.5 20 47.5C8.8 47.5 3.5 38.8 3.5 25C3.5 11.2 8.8 2.5 20 2.5Z" stroke="currentColor" stroke-width="2.2"/>
           <path d="M9.5 24.5L20 14.5L30.5 24.5V29L20 19L9.5 29V24.5Z" fill="currentColor"/>
@@ -98,23 +98,23 @@
       </a>
     </div>
 
-    <nav class="chapter-nav" id="chapter-nav" aria-label="Rubriques du modèle">
-      <button class="nav-pill active" data-chapter="0">Aperçu</button>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Model sections">
+      <button class="nav-pill active" data-chapter="0">Overview</button>
       <button class="nav-pill" data-chapter="1">Design</button>
-      <button class="nav-pill" data-chapter="2">Agilité</button>
-      <button class="nav-pill" data-chapter="3">Habitacle</button>
-      <button class="nav-pill" data-chapter="4">Recharge</button>
-      <button class="nav-pill" data-chapter="5">Configurer</button>
+      <button class="nav-pill" data-chapter="2">Agility</button>
+      <button class="nav-pill" data-chapter="3">Interior</button>
+      <button class="nav-pill" data-chapter="4">Charging</button>
+      <button class="nav-pill" data-chapter="5">Configure</button>
     </nav>
 
     <div class="header-actions">
-      <button id="btn-replay-intro" class="header-link-btn" title="Rejouer la cinématique d'entrée">
-        <span>Cinématique</span>
+      <button id="btn-replay-intro" class="header-link-btn" title="Replay the intro cutscene">
+        <span>Cutscene</span>
       </button>
       <button id="btn-specs-modal" class="header-link-btn">
-        <span>Caractéristiques</span>
+        <span>Specifications</span>
       </button>
-      <button id="btn-theme-toggle" class="header-util-btn" title="Changer l'éclairage extérieur">
+      <button id="btn-theme-toggle" class="header-util-btn" title="Change the outdoor lighting">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -122,14 +122,14 @@
         <span id="theme-label">Golden Hour</span>
       </button>
       <button id="btn-free-mode" class="citroen-cta-header">
-        <span id="free-mode-label">Vue 360°</span>
+        <span id="free-mode-label">360° View</span>
       </button>
     </div>
   </header>
 
   <!-- Barre d'actions véhicule (Architecture rectangulaire épurée Citroën) -->
-  <aside class="quick-rig-dock" id="quick-rig-dock" aria-label="Commandes interactives du véhicule">
-    <button class="rig-btn" id="ctrl-cockpit" title="Vue intérieure conducteur">
+  <aside class="quick-rig-dock" id="quick-rig-dock" aria-label="Interactive vehicle controls">
+    <button class="rig-btn" id="ctrl-cockpit" title="Driver's interior view">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <circle cx="12" cy="12" r="9"/>
         <circle cx="12" cy="12" r="2.5"/>
@@ -137,42 +137,42 @@
       </svg>
       <span>Cockpit</span>
     </button>
-    <button class="rig-btn" id="ctrl-doors" title="Ouvrir ou fermer les portes antagonistes">
+    <button class="rig-btn" id="ctrl-doors" title="Open or close the opposite-hinged doors">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M5 19V7l5-3h9v15H5z"/>
         <path d="M15 12h2"/>
       </svg>
-      <span>Portes</span>
+      <span>Doors</span>
     </button>
-    <button class="rig-btn" id="ctrl-windows" title="Actionner les vitres battantes">
+    <button class="rig-btn" id="ctrl-windows" title="Flip the hinged windows">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <rect x="4" y="5" width="16" height="14" rx="1"/>
         <path d="M4 12h16M12 9l3-3 3 3"/>
       </svg>
-      <span>Vitres</span>
+      <span>Windows</span>
     </button>
-    <button class="rig-btn active" id="ctrl-lights" title="Commuter les projecteurs LED">
+    <button class="rig-btn active" id="ctrl-lights" title="Toggle the LED headlights">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M9 6c-3.5 0-6 2.7-6 6s2.5 6 6 6h4V6H9z"/>
         <path d="M17 8h4M17 12h4M17 16h4"/>
       </svg>
-      <span>Feux LED</span>
+      <span>LED Lights</span>
     </button>
-    <button class="rig-btn rig-btn-drive" id="ctrl-rolling" title="Sortir de l'atelier et rouler en ville">
+    <button class="rig-btn rig-btn-drive" id="ctrl-rolling" title="Leave the workshop and drive through the city">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M4 19L9 5h6l5 14"/>
         <path d="M12 7v3M12 14v3"/>
       </svg>
-      <span>Essai Route</span>
+      <span>Test Drive</span>
     </button>
-    <button class="rig-btn" id="ctrl-blueprint" title="Afficher les dimensions et le diamètre de braquage">
+    <button class="rig-btn" id="ctrl-blueprint" title="Show the dimensions and turning circle">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M3 8V5h3M21 8V5h-3M3 16v3h3M21 16v3h-3"/>
         <line x1="7" y1="12" x2="17" y2="12"/>
       </svg>
       <span>Dimensions</span>
     </button>
-    <button class="rig-btn" id="ctrl-photo" title="Télécharger un visuel haute définition">
+    <button class="rig-btn" id="ctrl-photo" title="Download a high-resolution image">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M4 7h3l2-2h6l2 2h3v12H4V7z"/>
         <circle cx="12" cy="13" r="3.2"/>
@@ -189,15 +189,15 @@
       <div class="mw-title-slash" aria-hidden="true"></div>
       <div class="mw-title-body">
         <span class="mw-title-kicker">CITROËN // URBAN SHOWCASE</span>
-        <strong class="mw-title-name">NOUVELLE AMI</strong>
-        <span class="mw-title-specs">06 KW ELECTRIC · 471 KG · Ø 7,20 M</span>
+        <strong class="mw-title-name">ALL-NEW AMI</strong>
+        <span class="mw-title-specs">06 KW ELECTRIC · 471 KG · Ø 7.20 M</span>
       </div>
     </div>
 
     <div class="mw-letterbox mw-letterbox-bot">
       <button type="button" id="btn-skip-intro" class="mw-skip-btn">
-        <span class="nfs-key-tag">ESPACE</span>
-        <span>Passer</span>
+        <span class="nfs-key-tag">SPACE</span>
+        <span>Skip</span>
       </button>
     </div>
   </div>
@@ -208,9 +208,9 @@
 
     <!-- Sélecteur de caméras flottant + indicateur coulissant fluide -->
     <div class="drive-top-bar">
-      <div class="citroen-segmented-bar nfs-cam-dock" id="drive-cam-pills" role="toolbar" aria-label="Angles de caméra conduite" style="--active-idx: 0;">
+      <div class="citroen-segmented-bar nfs-cam-dock" id="drive-cam-pills" role="toolbar" aria-label="Driving camera angles" style="--active-idx: 0;">
         <span class="seg-glider" aria-hidden="true"></span>
-        <button type="button" class="drive-cam-btn cam-icon-btn active" data-drive-cam="street" data-cam-idx="0" data-tooltip="3/4 Route" aria-label="Vue 3/4 Route">
+        <button type="button" class="drive-cam-btn cam-icon-btn active" data-drive-cam="street" data-cam-idx="0" data-tooltip="3/4 Road" aria-label="3/4 road view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 15.5V11l3.5-4.5h8L19 10l1.5 1.5v4H4z"/>
             <path d="M12.5 6.5V15.5M4 11.2h16"/>
@@ -219,7 +219,7 @@
             <path d="M2 20.5h20" stroke-dasharray="3 3"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="chase" data-cam-idx="1" data-tooltip="Poursuite" aria-label="Vue Poursuite">
+        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="chase" data-cam-idx="1" data-tooltip="Chase" aria-label="Chase view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2.5 20L6.2 9.5M21.5 20l-3.7-10.5"/>
             <rect x="7.5" y="5.5" width="9" height="9.5" rx="2"/>
@@ -229,7 +229,7 @@
             <path d="M8.5 15v2.2M15.5 15v2.2"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="side" data-cam-idx="2" data-tooltip="Profil" aria-label="Vue Profil">
+        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="side" data-cam-idx="2" data-tooltip="Side" aria-label="Side view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3.5 16v-4.2L6.2 6.5h11.6l2.7 5.3V16h-2.1m-10.8 0H5.6m3.9 0h5"/>
             <path d="M5.2 11.8h13.6M12 6.5v9.5"/>
@@ -237,7 +237,7 @@
             <circle cx="16.5" cy="16.2" r="2.2"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="cockpit" data-cam-idx="3" data-tooltip="Cockpit" aria-label="Vue Cockpit">
+        <button type="button" class="drive-cam-btn cam-icon-btn" data-drive-cam="cockpit" data-cam-idx="3" data-tooltip="Cockpit" aria-label="Cockpit view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5"/>
             <circle cx="12" cy="12" r="2.3"/>
@@ -245,24 +245,24 @@
           </svg>
         </button>
       </div>
-      <div id="drive-phase-text" class="nfs-phase-callout">SORTIE DE L’ATELIER</div>
+      <div id="drive-phase-text" class="nfs-phase-callout">LEAVING THE WORKSHOP</div>
     </div>
 
     <!-- Bas-Gauche : Commandes épurées réactives façon NFS -->
     <div id="drive-controls-left" class="nfs-left-dock">
-      <button type="button" class="nfs-return-btn" id="btn-return-garage" title="Rentrer à l'atelier (Échap)">
+      <button type="button" class="nfs-return-btn" id="btn-return-garage" title="Back to the workshop (Esc)">
         <span class="nfs-key-tag">ESC</span>
-        <span class="nfs-return-label">Atelier</span>
+        <span class="nfs-return-label">Workshop</span>
       </button>
 
-      <div class="nfs-keycaps-group" aria-label="Commandes de direction et caméra">
-        <button type="button" class="nfs-keycap-btn" id="btn-steer-left" aria-label="Diriger à gauche">
+      <div class="nfs-keycaps-group" aria-label="Steering and camera controls">
+        <button type="button" class="nfs-keycap-btn" id="btn-steer-left" aria-label="Steer left">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <button type="button" class="nfs-keycap-btn" id="btn-steer-right" aria-label="Diriger à droite">
+        <button type="button" class="nfs-keycap-btn" id="btn-steer-right" aria-label="Steer right">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-        <button type="button" class="nfs-keycap-btn nfs-cam-key" id="btn-cycle-cam" title="Changer de caméra (Touche C)" aria-label="Changer de caméra">
+        <button type="button" class="nfs-keycap-btn nfs-cam-key" id="btn-cycle-cam" title="Switch camera (C key)" aria-label="Switch camera">
           <span>C</span>
         </button>
       </div>
@@ -320,9 +320,9 @@
   <!-- Interface Cockpit 1re Personne (Atelier) -->
   <div id="cockpit-hud" class="cockpit-hud hidden" aria-live="polite">
     <div class="cockpit-top-bar">
-      <div class="citroen-segmented-bar nfs-cam-dock" id="cockpit-gaze-bar" role="toolbar" aria-label="Angles de regard habitacle" style="--active-idx: 0;">
+      <div class="citroen-segmented-bar nfs-cam-dock" id="cockpit-gaze-bar" role="toolbar" aria-label="Interior look angles" style="--active-idx: 0;">
         <span class="seg-glider" aria-hidden="true"></span>
-        <button type="button" class="drive-cam-btn cam-icon-btn active" data-gaze="forward" data-gaze-idx="0" data-tooltip="Poste de conduite" aria-label="Poste de conduite">
+        <button type="button" class="drive-cam-btn cam-icon-btn active" data-gaze="forward" data-gaze-idx="0" data-tooltip="Driver's seat" aria-label="Driver's seat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5"/>
             <circle cx="12" cy="12" r="2.3"/>
@@ -335,26 +335,26 @@
             <path d="M12 8.5l2.8 6-2.8-1.3-2.8 1.3 2.8-6z"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn" data-gaze="roof" data-gaze-idx="2" data-tooltip="Toit panoramique" aria-label="Toit panoramique">
+        <button type="button" class="drive-cam-btn cam-icon-btn" data-gaze="roof" data-gaze-idx="2" data-tooltip="Panoramic roof" aria-label="Panoramic roof">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3.5 18.5L7 9.5h10l3.5 9H3.5z"/>
             <circle cx="12" cy="5.2" r="1.9"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn" data-gaze="dnr" data-gaze-idx="3" data-tooltip="Sélecteur D/N/R" aria-label="Sélecteur D/N/R">
+        <button type="button" class="drive-cam-btn cam-icon-btn" data-gaze="dnr" data-gaze-idx="3" data-tooltip="D/N/R selector" aria-label="D/N/R selector">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="8" width="18" height="8" rx="1.5"/>
             <path d="M9 8v8M15 8v8"/>
             <circle cx="6" cy="12" r="1" fill="currentColor"/>
           </svg>
         </button>
-        <button type="button" class="drive-cam-btn cam-icon-btn cockpit-exit-pill" id="btn-exit-cockpit" data-tooltip="Quitter le cockpit" aria-label="Quitter la vue intérieure">
+        <button type="button" class="drive-cam-btn cam-icon-btn cockpit-exit-pill" id="btn-exit-cockpit" data-tooltip="Exit cockpit" aria-label="Exit the interior view">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
-      <div class="nfs-phase-callout is-visible">GLISSEZ POUR ORIENTER LE REGARD</div>
+      <div class="nfs-phase-callout is-visible">DRAG TO LOOK AROUND</div>
     </div>
   </div>
 
@@ -365,13 +365,13 @@
     <div id="hotspots-layer" class="hotspots-layer"></div>
 
     <div id="hotspot-card" class="hotspot-card hidden">
-      <button id="hotspot-close" class="hotspot-close" aria-label="Fermer">
+      <button id="hotspot-close" class="hotspot-close" aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div id="hotspot-sub" class="citroen-kicker">CONCEPTION</div>
-      <h3 id="hotspot-title" class="hotspot-title">Titre</h3>
+      <div id="hotspot-sub" class="citroen-kicker">ENGINEERING</div>
+      <h3 id="hotspot-title" class="hotspot-title">Title</h3>
       <p id="hotspot-desc" class="hotspot-desc">Description</p>
-      <button id="hotspot-action" class="citroen-btn-primary">Actionner</button>
+      <button id="hotspot-action" class="citroen-btn-primary">Activate</button>
     </div>
   </div>
 
@@ -380,35 +380,35 @@
     <!-- 01 : APERÇU -->
     <section id="chap-hero" class="story-section layout-left" data-index="0">
       <article class="story-card hero-card">
-        <div class="citroen-kicker">100% ËLECTRIQUE — SANS PERMIS DÈS 14 ANS</div>
-        <h1 class="hero-title">NOUVELLE<br />CITROËN <span>AMI</span></h1>
-        <p class="hero-kicker">La mobilité urbaine accessible, protectrice et audacieuse.</p>
+        <div class="citroen-kicker">100% ËLECTRIC — NO LICENCE NEEDED FROM AGE 14</div>
+        <h1 class="hero-title">ALL-NEW<br />CITROËN <span>AMI</span></h1>
+        <p class="hero-kicker">Urban mobility that is accessible, protective and bold.</p>
         <p class="story-body">
-          Pensée pour la ville d’aujourd’hui, Citroën Ami offre deux places côte à côte dans un habitacle fermé et lumineux, une compacité hors pair de 2,41 m et une recharge simple en 4 heures sur prise standard 220V.
+          Designed for today’s cities, the Citroën Ami seats two side by side in a bright, enclosed cabin, with an unrivalled compact length of 2.41 m and simple 4-hour charging from a standard 220V socket.
         </p>
 
         <div class="citroen-spec-strip">
           <div class="spec-cell">
             <strong class="spec-num">75 <small>km</small></strong>
-            <span class="spec-cap">Autonomie WMTC</span>
+            <span class="spec-cap">WMTC range</span>
           </div>
           <div class="spec-cell">
             <strong class="spec-num">4 <small>h</small></strong>
-            <span class="spec-cap">Charge 220V</span>
+            <span class="spec-cap">220V charge</span>
           </div>
           <div class="spec-cell">
-            <strong class="spec-num">2,41 <small>m</small></strong>
-            <span class="spec-cap">Longueur</span>
+            <strong class="spec-num">2.41 <small>m</small></strong>
+            <span class="spec-cap">Length</span>
           </div>
           <div class="spec-cell">
-            <strong class="spec-num">14 <small>ans</small></strong>
-            <span class="spec-cap">Accessible (AM)</span>
+            <strong class="spec-num">14 <small>yrs</small></strong>
+            <span class="spec-cap">Minimum age (AM)</span>
           </div>
         </div>
 
         <div class="hero-cta-row">
-          <a href="#chap-configurateur" class="citroen-btn-primary">Configurer Ami</a>
-          <button type="button" class="citroen-btn-outline" data-trigger-drive="true">Essai urbain 3D</button>
+          <a href="#chap-configurateur" class="citroen-btn-primary">Configure Ami</a>
+          <button type="button" class="citroen-btn-outline" data-trigger-drive="true">3D city test drive</button>
         </div>
       </article>
     </section>
@@ -416,17 +416,17 @@
     <!-- 02 : DESIGN SYMÉTRIQUE -->
     <section id="chap-symetrie" class="story-section layout-right" data-index="1">
       <article class="story-card">
-        <div class="citroen-kicker">DESIGN FONCTIONNEL</div>
-        <h2 class="section-title">Symétrie intelligente et portes antagonistes.</h2>
+        <div class="citroen-kicker">FUNCTIONAL DESIGN</div>
+        <h2 class="section-title">Smart symmetry and opposite-hinged doors.</h2>
         <p class="story-body">
-          Faces avant et arrière partagent exactement les mêmes pièces de carrosserie, différenciées uniquement par la signature lumineuse blanche à l’avant et rouge à l’arrière.
+          The front and rear share exactly the same body panels, told apart only by the white light signature at the front and the red one at the back.
         </p>
         <p class="story-body">
-          Les deux portes identiques créent une ouverture antagoniste côté conducteur pour faciliter l’accès à bord, accompagnée de vitres latérales battantes en clin d’œil à la 2CV.
+          The two identical doors open in opposite directions, with a rear-hinged door on the driver’s side for easier access, plus flip-up side windows as a nod to the 2CV.
         </p>
         <div class="card-inline-actions">
-          <button type="button" class="citroen-btn-outline" data-action="doors">Ouvrir / fermer les portes</button>
-          <button type="button" class="citroen-btn-outline" data-action="windows">Vitres battantes</button>
+          <button type="button" class="citroen-btn-outline" data-action="doors">Open / close the doors</button>
+          <button type="button" class="citroen-btn-outline" data-action="windows">Flip-up windows</button>
         </div>
       </article>
     </section>
@@ -434,20 +434,20 @@
     <!-- 03 : AGILITÉ -->
     <section id="chap-agilite" class="story-section layout-left" data-index="2">
       <article class="story-card">
-        <div class="citroen-kicker">MANIABILITÉ URBAINE</div>
-        <h2 class="section-title">7,20 m de diamètre de braquage.</h2>
+        <div class="citroen-kicker">URBAN MANOEUVRABILITY</div>
+        <h2 class="section-title">A 7.20 m turning circle.</h2>
         <p class="story-body">
-          Avec ses roues de 14 pouces placées aux quatre coins et l’absence de porte-à-faux, Citroën Ami se faufile avec aisance et occupe seulement une demi-place de stationnement.
+          With 14-inch wheels pushed to the four corners and no overhangs, the Citroën Ami slips through traffic with ease and takes up only half a parking space.
         </p>
         <div class="citroen-data-table">
-          <div class="data-row"><span>Diamètre de braquage</span><strong>7,20 m</strong></div>
-          <div class="data-row"><span>Vitesse maximale</span><strong>45 km/h</strong></div>
-          <div class="data-row"><span>Largeur hors rétroviseurs</span><strong>1,39 m</strong></div>
-          <div class="data-row"><span>Masse avec batterie</span><strong>471 kg</strong></div>
+          <div class="data-row"><span>Turning circle</span><strong>7.20 m</strong></div>
+          <div class="data-row"><span>Top speed</span><strong>45 km/h</strong></div>
+          <div class="data-row"><span>Width excluding mirrors</span><strong>1.39 m</strong></div>
+          <div class="data-row"><span>Weight with battery</span><strong>471 kg</strong></div>
         </div>
         <div class="card-inline-actions">
-          <button type="button" class="citroen-btn-primary" data-trigger-drive="true">Lancer l’essai en ville</button>
-          <button type="button" class="citroen-btn-outline" data-action="blueprint">Afficher les cotes</button>
+          <button type="button" class="citroen-btn-primary" data-trigger-drive="true">Start the city drive</button>
+          <button type="button" class="citroen-btn-outline" data-action="blueprint">Show dimensions</button>
         </div>
       </article>
     </section>
@@ -455,18 +455,18 @@
     <!-- 04 : HABITACLE -->
     <section id="chap-habitacle" class="story-section layout-right" data-index="3">
       <article class="story-card">
-        <div class="citroen-kicker">VIE À BORD</div>
-        <h2 class="section-title">Toit panoramique de série et cockpit connecté.</h2>
+        <div class="citroen-kicker">LIFE ON BOARD</div>
+        <h2 class="section-title">Standard panoramic roof and a connected cockpit.</h2>
         <p class="story-body">
-          Protégé et chauffé, l’habitacle consacre 50 % de sa surface supérieure au vitrage. Les deux sièges décalés offrent une réelle liberté de mouvement aux épaules.
+          Sheltered and heated, the cabin devotes 50% of its upper surface to glass. The two staggered seats give real shoulder room.
         </p>
         <ul class="citroen-list">
-          <li><strong>Instrumentation directe :</strong> écran numérique sur la colonne de direction et commande de marche D / N / R.</li>
-          <li><strong>My Ami Play :</strong> station d’accueil centrale intégrant votre smartphone pour la navigation et les médias.</li>
-          <li><strong>Volume utile :</strong> bacs de rangement modulaires et emplacement bagage cabine de 63 litres devant le passager.</li>
+          <li><strong>Straightforward instruments:</strong> a digital display on the steering column and a D / N / R drive selector.</li>
+          <li><strong>My Ami Play:</strong> a central dock that holds your smartphone for navigation and media.</li>
+          <li><strong>Useful space:</strong> modular storage bins and a 63-litre cabin-bag space in front of the passenger.</li>
         </ul>
         <div class="card-inline-actions">
-          <button type="button" class="citroen-btn-primary" data-trigger-cockpit="true">Prendre place au volant</button>
+          <button type="button" class="citroen-btn-primary" data-trigger-cockpit="true">Take the wheel</button>
         </div>
       </article>
     </section>
@@ -474,15 +474,15 @@
     <!-- 05 : RECHARGE -->
     <section id="chap-energie" class="story-section layout-left" data-index="4">
       <article class="story-card">
-        <div class="citroen-kicker">RECHARGE & AUTONOMIE</div>
-        <h2 class="section-title">Rechargée en 4 heures sur prise 220V.</h2>
+        <div class="citroen-kicker">CHARGING & RANGE</div>
+        <h2 class="section-title">Fully charged in 4 hours from a 220V socket.</h2>
         <p class="story-body">
-          Intégré dans l’encadrement de la porte passager, le câble de 3 mètres se branche sur une prise domestique standard 220V, une Wallbox ou une borne publique via adaptateur Type 2.
+          Stowed in the passenger door frame, the 3-metre cable plugs into a standard 220V household socket, a wallbox or a public charging point via a Type 2 adapter.
         </p>
         <div class="citroen-data-table">
-          <div class="data-row"><span>Capacité batterie</span><strong>5,4 kWh Lithium-Ion</strong></div>
-          <div class="data-row"><span>Temps de charge 0–100 %</span><strong>4h00 (prise 220V)</strong></div>
-          <div class="data-row"><span>Émissions à l’usage</span><strong>0 g CO₂ / km</strong></div>
+          <div class="data-row"><span>Battery capacity</span><strong>5.4 kWh lithium-ion</strong></div>
+          <div class="data-row"><span>Charging time 0–100%</span><strong>4h00 (220V socket)</strong></div>
+          <div class="data-row"><span>Emissions in use</span><strong>0 g CO₂ / km</strong></div>
         </div>
       </article>
     </section>
@@ -492,27 +492,27 @@
       <div class="configurator-panel">
         <div class="config-top-grid">
           <div class="config-identity">
-            <div class="citroen-kicker" id="config-pack-badge">PERSONNALISATION</div>
+            <div class="citroen-kicker" id="config-pack-badge">PERSONALISATION</div>
             <h2 class="config-title" id="config-pack-name">My Ami Orange</h2>
-            <p class="config-tagline" id="config-pack-tagline">L’icône urbaine aux gélules et enjoliveurs Orange.</p>
+            <p class="config-tagline" id="config-pack-tagline">The urban icon with Orange accents and wheel trims.</p>
           </div>
 
           <div class="config-swatches-wrap">
-            <span class="config-field-label">UNIVERS & PACKS COULEURS</span>
-            <div class="config-swatches-row" id="config-swatches" role="radiogroup" aria-label="Choix de la version Citroën Ami"></div>
+            <span class="config-field-label">STYLES & COLOUR PACKS</span>
+            <div class="config-swatches-row" id="config-swatches" role="radiogroup" aria-label="Choose your Citroën Ami version"></div>
           </div>
 
           <div class="config-pricing">
-            <span class="config-price-label">TARIF INDICATIF TTC</span>
-            <div class="config-price" id="config-pack-price">8 390 €</div>
-            <div class="config-lease" id="config-pack-lease">ou dès 29,99 € / mois</div>
+            <span class="config-price-label">GUIDE PRICE INCL. VAT</span>
+            <div class="config-price" id="config-pack-price">€8,390</div>
+            <div class="config-lease" id="config-pack-lease">or from €29.99 / month</div>
           </div>
         </div>
 
         <div class="config-controls-footer">
           <label class="citroen-checkbox">
             <input type="checkbox" id="chk-wheelcaps" checked />
-            <span>Enjoliveurs décoratifs 14 pouces</span>
+            <span>14-inch decorative wheel trims</span>
           </label>
 
           <div class="config-Preset-pills" id="config-angle-pills"></div>
@@ -527,45 +527,45 @@
     <div class="specs-sheet">
       <div class="specs-sheet-head">
         <div>
-          <div class="citroen-kicker">DONNÉES TECHNIQUES</div>
-          <h2 id="specs-modal-title">Caractéristiques Citroën Ami</h2>
+          <div class="citroen-kicker">TECHNICAL DATA</div>
+          <h2 id="specs-modal-title">Citroën Ami specifications</h2>
         </div>
-        <button id="specs-close" class="hotspot-close" aria-label="Fermer">
+        <button id="specs-close" class="hotspot-close" aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="specs-grid">
         <div class="specs-group">
-          <h3>Motorisation & Batterie</h3>
+          <h3>Powertrain & Battery</h3>
           <dl>
-            <div><dt>Énergie</dt><dd>100 % Électrique</dd></div>
-            <div><dt>Puissance moteur</dt><dd>6 kW (9 ch crête)</dd></div>
-            <div><dt>Batterie</dt><dd>Lithium-Ion 5,4 kWh utile</dd></div>
-            <div><dt>Autonomie (cycle WMTC)</dt><dd>75 km</dd></div>
-            <div><dt>Vitesse maximale</dt><dd>45 km/h</dd></div>
-            <div><dt>Recharge (prise 220V)</dt><dd>4h00 (0 à 100 %)</dd></div>
+            <div><dt>Energy</dt><dd>100% electric</dd></div>
+            <div><dt>Motor power</dt><dd>6 kW (9 hp peak)</dd></div>
+            <div><dt>Battery</dt><dd>5.4 kWh usable lithium-ion</dd></div>
+            <div><dt>Range (WMTC cycle)</dt><dd>75 km</dd></div>
+            <div><dt>Top speed</dt><dd>45 km/h</dd></div>
+            <div><dt>Charging (220V socket)</dt><dd>4h00 (0 to 100%)</dd></div>
           </dl>
         </div>
         <div class="specs-group">
-          <h3>Dimensions & Châssis</h3>
+          <h3>Dimensions & Chassis</h3>
           <dl>
-            <div><dt>Longueur × Largeur × Hauteur</dt><dd>2 410 × 1 390 × 1 520 mm</dd></div>
-            <div><dt>Diamètre de braquage</dt><dd>7,20 m</dd></div>
-            <div><dt>Masse avec batterie</dt><dd>471 kg</dd></div>
-            <div><dt>Pneumatiques</dt><dd>155/65 R14</dd></div>
-            <div><dt>Volume de rangement avant</dt><dd>63 litres</dd></div>
-            <div><dt>Catégorie</dt><dd>Quadricycle léger L6e (dès 14 ans)</dd></div>
+            <div><dt>Length × Width × Height</dt><dd>2,410 × 1,390 × 1,520 mm</dd></div>
+            <div><dt>Turning circle</dt><dd>7.20 m</dd></div>
+            <div><dt>Weight with battery</dt><dd>471 kg</dd></div>
+            <div><dt>Tyres</dt><dd>155/65 R14</dd></div>
+            <div><dt>Front storage volume</dt><dd>63 litres</dd></div>
+            <div><dt>Category</dt><dd>L6e light quadricycle (from age 14)</dd></div>
           </dl>
         </div>
       </div>
       <div class="specs-credit">
-        <span>Projet personnel non officiel, sans lien avec Citroën ni Electronic Arts — Three.js — Modèle 3D Citroën Ami (Codexito)</span>
+        <span>Unofficial personal project, not affiliated with Citroën or Electronic Arts — Three.js — Citroën Ami 3D model (Codexito)</span>
       </div>
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=31"></script>
-  <script type="module" src="./src/mwMenu.js?v=4"></script>
-  <script type="module" src="./src/mwScreens.js?v=1"></script>
+  <script type="module" src="./src/main.js?v=32"></script>
+  <script type="module" src="./src/mwMenu.js?v=5"></script>
+  <script type="module" src="./src/mwScreens.js?v=2"></script>
 </body>
 </html>
