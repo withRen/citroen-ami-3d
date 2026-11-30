@@ -1,4 +1,5 @@
 import { AmiExperience } from './scene.js?v=32';
+import { startIntroMusic } from './music.js?v=1';
 import { AMI_PACKS, CAMERA_PRESETS, CHAPTERS, HOTSPOTS } from './data.js?v=16';
 
 const canvas = document.getElementById('webgl-canvas');
@@ -178,6 +179,7 @@ function updatePreloaderFrame(now = performance.now()) {
     // Start the Need for Speed: Most Wanted entrance right as the obsidian curtain opens!
     if (experience) {
       experience.playMostWantedIntro();
+      startIntroMusic();
     }
     setTimeout(() => {
       preloader.classList.add('loaded');
@@ -679,7 +681,10 @@ navPills.forEach((pill) => {
 if (btnReplayIntro) {
   btnReplayIntro.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (experience) experience.playMostWantedIntro();
+    if (experience) {
+      experience.playMostWantedIntro();
+      startIntroMusic();
+    }
   });
 }
 

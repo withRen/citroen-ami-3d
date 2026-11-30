@@ -26,6 +26,7 @@ FLAGS=(
   --use-angle=metal
   --disable-background-timer-throttling
   --disable-renderer-backgrounding
+  --autoplay-policy=no-user-gesture-required   # musique lancée avec l'intro sans clic
   --disable-backgrounding-occluded-windows
   --disable-features=CalculateNativeWinOcclusion,IntensiveWakeUpThrottling
   --start-fullscreen
