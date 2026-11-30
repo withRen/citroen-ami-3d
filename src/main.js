@@ -1,4 +1,4 @@
-import { AmiExperience } from './scene.js?v=30';
+import { AmiExperience } from './scene.js?v=31';
 import { AMI_PACKS, CAMERA_PRESETS, CHAPTERS, HOTSPOTS } from './data.js?v=16';
 
 const canvas = document.getElementById('webgl-canvas');

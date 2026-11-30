@@ -499,13 +499,21 @@ export class AmiExperience {
   }
 
   initRenderer() {
+    // Mode performance max : GPU dédié, pas de MSAA sur le canvas (le SMAA du composer
+    // s'en charge), pas de stencil, pas de preserveDrawingBuffer (captureScreenshot
+    // rend juste avant toDataURL, donc le buffer est encore valide).
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
-      antialias: true,
+      antialias: false,
+      stencil: false,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: true
+      preserveDrawingBuffer: false
     });
-    const dpr = Math.min(window.devicePixelRatio, 2);
+    this.maxPixelRatio = Math.min(window.devicePixelRatio, 2);
+    this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
+    this.pixelRatio = this.maxPixelRatio;
+    this.perfGovernor = { frames: 0, time: 0, goodWindows: 0 };
+    const dpr = this.pixelRatio;
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(this.width, this.height);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1817,28 +1825,69 @@ export class AmiExperience {
     this.callbacks.onHotspotsProjected(results);
   }
 
+  applyRenderSize() {
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    const dpr = this.pixelRatio;
+    const rtW = Math.floor(this.width * dpr);
+    const rtH = Math.floor(this.height * dpr);
+    this.camera.aspect = this.width / this.height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(dpr);
+    this.renderer.setSize(this.width, this.height);
+    this.composer.setPixelRatio(dpr);
+    this.composer.setSize(this.width, this.height);
+    if (this.composer.renderTarget1.depthTexture) {
+      this.composer.renderTarget1.depthTexture.image.width = rtW;
+      this.composer.renderTarget1.depthTexture.image.height = rtH;
+      this.composer.renderTarget1.depthTexture.dispose();
+    }
+    if (this.composer.renderTarget2.depthTexture) {
+      this.composer.renderTarget2.depthTexture.image.width = rtW;
+      this.composer.renderTarget2.depthTexture.image.height = rtH;
+      this.composer.renderTarget2.depthTexture.dispose();
+    }
+  }
+
+  // Résolution dynamique : si le GPU ne tient pas ~55 FPS on baisse la résolution interne,
+  // et on la remonte dès qu'il y a de la marge. La fluidité passe avant la définition.
+  updatePerfGovernor(rawDt) {
+    const g = this.perfGovernor;
+    // On ignore le chargement initial (compilation des shaders) et les à-coups isolés
+    if (this.clock.elapsedTime < 4 || rawDt > 0.25) return;
+    g.frames += 1;
+    g.time += rawDt;
+    if (g.time < 0.75) return;
+    const avg = g.time / g.frames;
+    g.frames = 0;
+    g.time = 0;
+    if (document.hidden) return;
+
+    let next = this.pixelRatio;
+    if (avg > 1 / 50) {
+      g.goodWindows = 0;
+      next = Math.max(this.minPixelRatio, this.pixelRatio * (avg > 1 / 35 ? 0.8 : 0.9));
+    } else if (avg < 1 / 58) {
+      g.goodWindows += 1;
+      if (g.goodWindows >= 3) {
+        g.goodWindows = 0;
+        next = Math.min(this.maxPixelRatio, this.pixelRatio * 1.1);
+      }
+    } else {
+      g.goodWindows = 0;
+    }
+    if (Math.abs(next - this.pixelRatio) > 0.01) {
+      this.pixelRatio = next;
+      this.applyRenderSize();
+    }
+  }
+
   bindEvents() {
     window.addEventListener('resize', () => {
-      this.width = window.innerWidth;
-      this.height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio, 2);
-      const rtW = Math.floor(this.width * dpr);
-      const rtH = Math.floor(this.height * dpr);
-      this.camera.aspect = this.width / this.height;
-      this.camera.updateProjectionMatrix();
-      this.renderer.setSize(this.width, this.height);
-      this.composer.setPixelRatio(dpr);
-      this.composer.setSize(this.width, this.height);
-      if (this.composer.renderTarget1.depthTexture) {
-        this.composer.renderTarget1.depthTexture.image.width = rtW;
-        this.composer.renderTarget1.depthTexture.image.height = rtH;
-        this.composer.renderTarget1.depthTexture.dispose();
-      }
-      if (this.composer.renderTarget2.depthTexture) {
-        this.composer.renderTarget2.depthTexture.image.width = rtW;
-        this.composer.renderTarget2.depthTexture.image.height = rtH;
-        this.composer.renderTarget2.depthTexture.dispose();
-      }
+      this.maxPixelRatio = Math.min(window.devicePixelRatio, 2);
+      this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
+      this.pixelRatio = Math.min(this.pixelRatio, this.maxPixelRatio);
+      this.applyRenderSize();
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -1919,7 +1968,9 @@ export class AmiExperience {
   start() {
     const tick = () => {
       requestAnimationFrame(tick);
-      const dt = Math.min(this.clock.getDelta(), 0.05);
+      const rawDt = this.clock.getDelta();
+      const dt = Math.min(rawDt, 0.05);
+      this.updatePerfGovernor(rawDt);
       const elapsed = this.clock.elapsedTime;
 
       this.worldEnv.update(dt, elapsed);
